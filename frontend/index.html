@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNexus — College Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══════════════════ AUTH PAGE ══════════════════ -->
+  <div id="auth-page" class="page active">
+    <div class="auth-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="currentColor" stroke-width="2"/><path d="M20 4V36M4 12L36 12M4 28L36 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+        </div>
+        <span class="brand-name">EduNexus</span>
+      </div>
+
+      <div class="auth-card glass">
+        <div class="tab-switcher">
+          <button class="tab-btn active" data-tab="login">Sign In</button>
+          <button class="tab-btn" data-tab="register">Register</button>
+          <div class="tab-indicator"></div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form active" novalidate>
+          <div class="form-header">
+            <h1>Welcome back</h1>
+            <p>Sign in to your account to continue</p>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="login-email">Email Address</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+                <input type="email" id="login-email" placeholder="you@university.edu" autocomplete="email"/>
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+                <button type="button" class="toggle-pw" tabindex="-1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="field-error"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span class="btn-text">Sign In</span>
+            <div class="spinner hidden"></div>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-header">
+            <h1>Create account</h1>
+            <p>Join EduNexus to get started</p>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.38 8.38 0 0113 0"/></svg>
+                <input type="text" id="reg-name" placeholder="Jane Doe" autocomplete="name"/>
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="reg-email">Email Address</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+                <input type="email" id="reg-email" placeholder="you@university.edu" autocomplete="email"/>
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                <input type="password" id="reg-password" placeholder="Min. 8 characters" autocomplete="new-password"/>
+                <button type="button" class="toggle-pw" tabindex="-1">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <div class="field">
+              <label>Role</label>
+              <div class="role-selector">
+                <label class="role-option">
+                  <input type="radio" name="role" value="student" checked/>
+                  <span class="role-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3L2 8l10 5 10-5-10-5zM2 16l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    Student
+                  </span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="role" value="teacher"/>
+                  <span class="role-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+                    Teacher
+                  </span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="role" value="admin"/>
+                  <span class="role-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+                    Admin
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">
+            <span class="btn-text">Create Account</span>
+            <div class="spinner hidden"></div>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ DASHBOARD PAGE ══════════════════ -->
+  <div id="dashboard-page" class="page">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon small">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="currentColor" stroke-width="2"/><path d="M20 4V36M4 12L36 12M4 28L36 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+        </div>
+        <span class="brand-name">EduNexus</span>
+        <button class="sidebar-close" id="sidebar-close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section" data-role="student teacher admin">
+          <span class="nav-label">Overview</span>
+          <a href="#" class="nav-item active" data-view="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Dashboard
+          </a>
+        </div>
+
+        <div class="nav-section student-nav">
+          <span class="nav-label">My Academics</span>
+          <a href="#" class="nav-item" data-view="attendance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            Attendance
+          </a>
+          <a href="#" class="nav-item" data-view="grades">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Grades
+          </a>
+          <a href="#" class="nav-item" data-view="schedule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Schedule
+          </a>
+        </div>
+
+        <div class="nav-section teacher-nav">
+          <span class="nav-label">My Classes</span>
+          <a href="#" class="nav-item" data-view="classlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            Class List
+          </a>
+          <a href="#" class="nav-item" data-view="gradeinput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Grade Input
+          </a>
+        </div>
+
+        <div class="nav-section admin-nav">
+          <span class="nav-label">Management</span>
+          <a href="#" class="nav-item" data-view="users">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            Users
+          </a>
+          <a href="#" class="nav-item" data-view="reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            Reports
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div class="avatar" id="sidebar-avatar">J</div>
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebar-name">Jane Doe</span>
+            <span class="user-mini-role" id="sidebar-role">Student</span>
+          </div>
+        </div>
+        <button class="logout-btn" id="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="topbar-title" id="page-title">Dashboard</div>
+        <div class="topbar-right">
+          <button class="notif-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="profile-chip" id="profile-chip">
+            <div class="avatar small" id="top-avatar">J</div>
+            <span id="top-name">Jane Doe</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views -->
+      <main class="content" id="main-content">
+
+        <!-- OVERVIEW VIEW -->
+        <div class="view active" id="view-overview">
+          <div class="view-hero">
+            <h2 class="view-greeting" id="greeting-text">Good morning, Jane 👋</h2>
+            <p class="view-sub">Here's what's happening today.</p>
+          </div>
+          <div class="stats-grid" id="stats-grid">
+            <!-- Filled by JS -->
+          </div>
+          <div class="overview-grid">
+            <div class="glass-card" id="quick-info-card">
+              <!-- Filled by JS -->
+            </div>
+            <div class="glass-card">
+              <h3 class="card-title">Recent Activity</h3>
+              <ul class="activity-list" id="activity-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDENT: ATTENDANCE VIEW -->
+        <div class="view" id="view-attendance">
+          <div class="view-hero"><h2>Attendance</h2><p>Track your presence across all subjects.</p></div>
+          <div class="attendance-grid">
+            <div class="glass-card attendance-summary">
+              <h3 class="card-title">Attendance Summary</h3>
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" class="donut-bg"/>
+                  <circle cx="60" cy="60" r="50" class="donut-fill" id="donut-circle" stroke-dasharray="251.2" stroke-dashoffset="37.68"/>
+                </svg>
+                <div class="donut-label">
+                  <span class="donut-pct" id="donut-pct">85%</span>
+                  <span>Present</span>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-item"><span class="dot accent"></span> Present <strong>85%</strong></div>
+                <div class="legend-item"><span class="dot red"></span> Absent <strong>15%</strong></div>
+              </div>
+            </div>
+            <div class="glass-card">
+              <h3 class="card-title">Subject-wise Attendance</h3>
+              <div class="subject-list" id="subject-attendance"></div>
+            </div>
+          </div>
+          <div class="glass-card full-width">
+            <h3 class="card-title">Monthly Calendar</h3>
+            <div class="attendance-calendar" id="attendance-calendar"></div>
+          </div>
+        </div>
+
+        <!-- STUDENT: GRADES VIEW -->
+        <div class="view" id="view-grades">
+          <div class="view-hero"><h2>Grades</h2><p>Your academic performance overview.</p></div>
+          <div class="glass-card">
+            <div class="grades-header">
+              <h3 class="card-title">Semester Report Card</h3>
+              <span class="gpa-badge">GPA: <strong>3.7</strong></span>
+            </div>
+            <div class="grades-table-wrap">
+              <table class="grades-table" id="grades-table">
+                <thead><tr><th>Subject</th><th>Assignment</th><th>Midterm</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead>
+                <tbody id="grades-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="grades-chart-row">
+            <div class="glass-card">
+              <h3 class="card-title">Performance Trend</h3>
+              <div class="bar-chart" id="perf-chart"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDENT: SCHEDULE VIEW -->
+        <div class="view" id="view-schedule">
+          <div class="view-hero"><h2>Schedule</h2><p>Your weekly timetable at a glance.</p></div>
+          <div class="glass-card">
+            <div class="schedule-days" id="schedule-days"></div>
+            <div class="schedule-grid" id="schedule-grid"></div>
+          </div>
+        </div>
+
+        <!-- TEACHER: CLASS LIST VIEW -->
+        <div class="view" id="view-classlist">
+          <div class="view-hero"><h2>Class List</h2><p>Manage your students and attendance.</p></div>
+          <div class="glass-card">
+            <div class="table-toolbar">
+              <input type="search" class="search-input" id="student-search" placeholder="Search student..."/>
+              <select class="filter-select" id="class-filter">
+                <option value="">All Classes</option>
+                <option>CS101</option><option>CS201</option><option>MATH101</option>
+              </select>
+            </div>
+            <div class="students-table-wrap">
+              <table class="grades-table" id="students-table">
+                <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Attendance</th><th>Grade</th><th>Status</th></tr></thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEACHER: GRADE INPUT VIEW -->
+        <div class="view" id="view-gradeinput">
+          <div class="view-hero"><h2>Grade Input</h2><p>Enter and manage student grades.</p></div>
+          <div class="glass-card">
+            <h3 class="card-title">Submit Grades</h3>
+            <form id="grade-submit-form" class="grade-form" novalidate>
+              <div class="grade-form-row">
+                <div class="field">
+                  <label>Student</label>
+                  <div class="input-wrap">
+                    <select id="grade-student">
+                      <option value="">Select student</option>
+                      <option>Alice Johnson</option><option>Bob Smith</option><option>Carol White</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Subject</label>
+                  <div class="input-wrap">
+                    <select id="grade-subject">
+                      <option>CS101 — Intro to Computing</option>
+                      <option>MATH101 — Calculus I</option>
+                      <option>CS201 — Data Structures</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="grade-form-row three">
+                <div class="field">
+                  <label>Assignment</label>
+                  <div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-assign"/></div>
+                </div>
+                <div class="field">
+                  <label>Midterm</label>
+                  <div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-mid"/></div>
+                </div>
+                <div class="field">
+                  <label>Final Exam</label>
+                  <div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-final"/></div>
+                </div>
+              </div>
+              <div class="grade-preview" id="grade-preview" style="display:none">
+                Calculated Grade: <strong id="calc-grade">—</strong>
+              </div>
+              <button type="submit" class="btn-primary narrow">
+                <span class="btn-text">Submit Grades</span>
+                <div class="spinner hidden"></div>
+              </button>
+            </form>
+          </div>
+          <div class="glass-card">
+            <h3 class="card-title">Recently Submitted</h3>
+            <table class="grades-table"><thead><tr><th>Student</th><th>Subject</th><th>Grade</th><th>Date</th></tr></thead>
+            <tbody id="recent-grades-tbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- ADMIN: USERS VIEW -->
+        <div class="view" id="view-users">
+          <div class="view-hero"><h2>User Management</h2><p>Manage all registered users.</p></div>
+          <div class="glass-card">
+            <div class="table-toolbar">
+              <input type="search" class="search-input" id="user-search" placeholder="Search user..."/>
+              <select class="filter-select" id="role-filter">
+                <option value="">All Roles</option>
+                <option>student</option><option>teacher</option><option>admin</option>
+              </select>
+            </div>
+            <table class="grades-table"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th></tr></thead>
+            <tbody id="users-tbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- ADMIN: REPORTS VIEW -->
+        <div class="view" id="view-reports">
+          <div class="view-hero"><h2>Reports</h2><p>Institution-wide analytics and insights.</p></div>
+          <div class="stats-grid" id="admin-stats"></div>
+          <div class="overview-grid">
+            <div class="glass-card"><h3 class="card-title">Department Performance</h3><div class="bar-chart" id="dept-chart"></div></div>
+            <div class="glass-card"><h3 class="card-title">Enrollment Breakdown</h3><div class="pie-chart-wrap" id="enroll-chart"></div></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
