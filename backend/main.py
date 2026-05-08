@@ -11,7 +11,7 @@
 #
 #  ▸ API Docs: http://127.0.0.1:8000/docs
 
-from fastapi import FastAPI, Depends, HTTPException, status, Query
+from fastapi import FastAPI, Depends, HTTPException, status, Query, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func, case, and_
@@ -646,8 +646,216 @@ def create_course(
     db.refresh(course)
     return course
 
+# ══════════════════════════════════════════════
+#  TODO ROUTES
+# ══════════════════════════════════════════════
 
+def serialize_todo(t, current_user_id):
+    now = datetime.now()
+    overdue = False
+    if t.deadline and not t.completed:
+        dl = t.deadline.replace(tzinfo=None) if t.deadline.tzinfo else t.deadline
+        overdue = dl < now
+    assigned_by_name = None
+    if t.assigned_by:
+        assigner = t.assigner
+        if assigner:
+            assigned_by_name = assigner.full_name
+    return {
+        "id": t.id,
+        "title": t.title,
+        "description": t.description,
+        "deadline": t.deadline.isoformat() if t.deadline else None,
+        "completed": t.completed,
+        "overdue": overdue,
+        "is_assigned": t.is_assigned,
+        "assigned_by_name": assigned_by_name,
+        "created_at": t.created_at.isoformat()
+    }
+
+@app.get("/todos", tags=["Todo"])
+def get_todos(current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    # Personal todos
+    personal = db.query(models.Todo).filter(
+        models.Todo.user_id == current_user.id,
+        models.Todo.is_assigned == False
+    ).order_by(models.Todo.created_at.desc()).all()
+    # Assigned todos
+    assigned = db.query(models.Todo).filter(
+        models.Todo.assigned_to == current_user.id,
+        models.Todo.is_assigned == True
+    ).order_by(models.Todo.created_at.desc()).all()
+    return [serialize_todo(t, current_user.id) for t in personal + assigned]
+
+@app.post("/todos", tags=["Todo"])
+def create_todo(
+    title: str,
+    description: str = None,
+    deadline: str = None,
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    dl = None
+    if deadline:
+        try: dl = datetime.fromisoformat(deadline)
+        except: pass
+    todo = models.Todo(user_id=current_user.id, title=title, description=description, deadline=dl)
+    db.add(todo)
+    db.commit()
+    db.refresh(todo)
+    return serialize_todo(todo, current_user.id)
+
+@app.post("/todos/assign", tags=["Todo"])
+def assign_todo(
+    title: str,
+    student_id: int,
+    description: str = None,
+    deadline: str = None,
+    current_user: models.User = Depends(require_role("teacher", "admin")),
+    db: Session = Depends(get_db)
+):
+    """Teacher assigns a task to a student."""
+    student = db.query(models.User).get(student_id)
+    if not student or student.role != "student":
+        raise HTTPException(404, "Student not found")
+    dl = None
+    if deadline:
+        try: dl = datetime.fromisoformat(deadline)
+        except: pass
+    todo = models.Todo(
+        user_id=current_user.id,
+        assigned_to=student_id,
+        assigned_by=current_user.id,
+        is_assigned=True,
+        title=title,
+        description=description,
+        deadline=dl
+    )
+    db.add(todo)
+    db.commit()
+    db.refresh(todo)
+    return serialize_todo(todo, current_user.id)
+
+@app.get("/todos/assigned-by-me", tags=["Todo"])
+def todos_assigned_by_me(
+    current_user: models.User = Depends(require_role("teacher", "admin")),
+    db: Session = Depends(get_db)
+):
+    """Tasks assigned by this teacher to students."""
+    todos = db.query(models.Todo).filter(
+        models.Todo.assigned_by == current_user.id
+    ).order_by(models.Todo.created_at.desc()).all()
+    return [serialize_todo(t, current_user.id) for t in todos]
+
+@app.patch("/todos/{todo_id}/complete", tags=["Todo"])
+def complete_todo(todo_id: int, current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    todo = db.query(models.Todo).filter(
+        models.Todo.id == todo_id
+    ).filter(
+        (models.Todo.user_id == current_user.id) | (models.Todo.assigned_to == current_user.id)
+    ).first()
+    if not todo:
+        raise HTTPException(404, "Todo not found")
+    todo.completed = not todo.completed
+    db.commit()
+    return {"completed": todo.completed, "praise": todo.completed and current_user.role == "student"}
+
+@app.delete("/todos/{todo_id}", tags=["Todo"])
+def delete_todo(todo_id: int, current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    todo = db.query(models.Todo).filter(
+        models.Todo.id == todo_id,
+        models.Todo.user_id == current_user.id
+    ).first()
+    if not todo:
+        raise HTTPException(404, "Todo not found")
+    db.delete(todo)
+    db.commit()
+    return {"message": "Deleted"}
 # ── Health check ───────────────────────────
 @app.get("/health", tags=["System"])
 def health():
     return {"status": "ok", "service": "EduNexus API"}
+
+import csv, io
+
+@app.post("/admin/bulk-import")
+async def bulk_import_users(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    if not file.filename.endswith('.csv'):
+        raise HTTPException(status_code=400, detail="Only CSV files allowed")
+    
+    contents = await file.read()
+    decoded = contents.decode('utf-8-sig')  # handles BOM in Excel CSVs
+    reader = csv.DictReader(io.StringIO(decoded))
+    
+    created = []
+    skipped = []
+    errors  = []
+    
+    DEFAULT_PASSWORD = "Welcome@123"
+    
+    for i, row in enumerate(reader, start=2):  # start=2 because row 1 is header
+        name  = row.get('full_name', '').strip()
+        email = row.get('email', '').strip().lower()
+        role  = row.get('role', 'student').strip().lower()
+        
+        # Validate
+        if not name or not email:
+            errors.append(f"Row {i}: Missing name or email")
+            continue
+        if role not in ['student', 'teacher', 'admin']:
+            errors.append(f"Row {i}: Invalid role '{role}' for {email}")
+            continue
+        if '@' not in email:
+            errors.append(f"Row {i}: Invalid email '{email}'")
+            continue
+        
+        # Check if already exists
+        existing = db.query(models.User).filter(models.User.email == email).first()
+        if existing:
+            skipped.append(email)
+            continue
+        
+        # Create user
+        hashed = hash_password(DEFAULT_PASSWORD)
+        user = models.User(
+            full_name=name,
+            email=email,
+            password=hashed,
+            role=role,
+            status="active"
+)
+        db.add(user)
+
+        db.flush()
+        if role == "student":
+            count = db.query(func.count(models.StudentProfile.id)).scalar() + 1
+            db.add(models.StudentProfile(
+                user_id=user.id,
+                student_id=f"STU-{datetime.now().year}-{count:04d}"
+            ))
+        elif role == "teacher":
+            count = db.query(func.count(models.TeacherProfile.id)).scalar() + 1
+            db.add(models.TeacherProfile(
+                user_id=user.id,
+                employee_id=f"TCH-{datetime.now().year}-{count:04d}"
+            ))
+
+        created.append(email)
+    
+    db.commit()
+    
+    return {
+        "created": len(created),
+        "skipped": len(skipped),
+        "errors": errors,
+        "created_list": created,
+        "skipped_list": skipped,
+        "default_password": DEFAULT_PASSWORD
+    }

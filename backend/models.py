@@ -31,6 +31,7 @@ class User(Base):
     grades_received    = relationship("Grade", foreign_keys="Grade.student_id", back_populates="student")
     grades_given       = relationship("Grade", foreign_keys="Grade.teacher_id", back_populates="teacher")
     attendance_records = relationship("Attendance", foreign_keys="Attendance.student_id", back_populates="student")
+    todos = relationship("Todo", foreign_keys="Todo.user_id", back_populates="user", cascade="all, delete")
 
 class StudentProfile(Base):
     __tablename__ = "student_profiles"
@@ -126,3 +127,22 @@ class Schedule(Base):
     room       = Column(String(100))
 
     course = relationship("Course", back_populates="schedules")
+
+# ── Todo ───────────────────────────────────
+class Todo(Base):
+    __tablename__ = "todos"
+
+    id          = Column(Integer, primary_key=True, index=True)
+    user_id     = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"))
+    assigned_to = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True)
+    assigned_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    is_assigned = Column(Boolean, default=False)
+    title       = Column(String(200), nullable=False)
+    description = Column(String(500), nullable=True)
+    deadline    = Column(DateTime(timezone=True), nullable=True)
+    completed   = Column(Boolean, default=False)
+    created_at  = Column(DateTime(timezone=True), server_default=func.now())
+
+    user        = relationship("User", foreign_keys=[user_id], back_populates="todos")
+    assignee    = relationship("User", foreign_keys=[assigned_to])
+    assigner    = relationship("User", foreign_keys=[assigned_by])

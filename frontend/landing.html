@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="theme.js"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduNexus University — Excellence in Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --off:#faf8f5;
+  --off2:#f3ede3;
+  --off3:#ebe2d4;
+  --ink:#0e0c09;
+  --ink2:#1c1915;
+  --navy:#0a1628;
+  --navy2:#112040;
+  --gold:#b8882a;
+  --gold2:#d4a843;
+  --gold3:#e8c878;
+  --goldl:#fdf3d8;
+  --rust:#8b3a1e;
+  --sage:#1e5c3a;
+  --body:#2a2418;
+  --muted:#6b6050;
+  --faint:#b0a090;
+  --line:#e0d5c5;
+  --line2:#c8baa8;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--white);color:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ─── NAVIGATION ─── */
+nav{
+  position:fixed;inset-x:0;top:0;z-index:500;
+  display:flex;align-items:center;
+  padding:0 5%;height:74px;
+  transition:background .5s,border-color .5s,box-shadow .5s;
+  border-bottom:1px solid transparent;
+}
+nav.up{
+  background:rgba(255,255,255,0.95);
+  border-color:var(--line);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--line),0 4px 20px rgba(14,12,9,.04);
+}
+.nav-l{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-crest{
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;
+  border:1.5px solid var(--gold2);
+  border-radius:50%;
+  font-family:var(--serif);font-size:1.3rem;font-weight:700;
+  color:var(--gold);
+  background:linear-gradient(135deg,var(--goldl),var(--white));
+}
+.nav-wordmark{
+  display:flex;flex-direction:column;line-height:1;
+}
+.nav-wordmark span:first-child{
+  font-family:var(--serif);font-size:1.35rem;font-weight:700;
+  color:var(--navy);letter-spacing:.3px;
+}
+.nav-wordmark span:last-child{
+  font-size:.62rem;font-weight:500;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-top:2px;
+}
+.nav-center{display:flex;align-items:center;gap:2rem;list-style:none;margin:0 auto}
+.nav-center a{
+  color:var(--muted);text-decoration:none;
+  font-size:.8rem;font-weight:500;letter-spacing:.3px;
+  transition:color .2s;padding:.4rem 0;
+  position:relative;
+}
+.nav-center a::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s;
+}
+.nav-center a:hover{color:var(--navy)}
+.nav-center a:hover::after{transform:scaleX(1)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.nav-signin{
+  padding:8px 18px;border:1px solid var(--line2);border-radius:4px;
+  color:var(--body);text-decoration:none;font-size:.78rem;font-weight:500;
+  letter-spacing:.2px;transition:all .2s;
+}
+.nav-signin:hover{border-color:var(--navy);color:var(--navy);background:var(--off)}
+.nav-apply{
+  padding:8px 20px;
+  background:var(--navy);
+  color:var(--white);border:none;border-radius:4px;
+  text-decoration:none;font-size:.78rem;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;
+  transition:all .2s;
+  box-shadow:0 2px 12px rgba(10,22,40,.25);
+}
+.nav-apply:hover{background:var(--navy2);box-shadow:0 4px 18px rgba(10,22,40,.35)}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;margin-left:auto}
+.hbg span{display:block;width:20px;height:1.5px;background:var(--navy);border-radius:2px;transition:all .3s}
+#mnav{display:none;position:fixed;top:74px;inset-x:0;z-index:490;background:var(--white);border-bottom:1px solid var(--line);padding:1.5rem 5%;flex-direction:column;gap:.5rem;box-shadow:0 8px 30px rgba(14,12,9,.08)}
+#mnav.o{display:flex}
+#mnav a{color:var(--body);text-decoration:none;font-size:.95rem;font-weight:500;padding:.65rem 0;border-bottom:1px solid var(--line);letter-spacing:.2px}
+#mnav .apply-m{margin-top:.8rem;padding:12px;text-align:center;background:var(--navy);color:var(--white);border-radius:4px;font-weight:600;font-size:.85rem;letter-spacing:.5px;text-transform:uppercase;border:none}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+/* left panel — image */
+.hero-img{
+  position:relative;overflow:hidden;
+  background:#1a1510;
+}
+.hero-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.65) saturate(.85);
+  transition:transform 8s ease;
+  transform:scale(1.05);
+}
+.hero-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(10,22,40,.3) 0%,transparent 60%),
+             linear-gradient(to top,rgba(10,22,40,.5) 0%,transparent 50%);
+}
+/* caption on image */
+.hero-caption{
+  position:absolute;bottom:48px;left:48px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.hc-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:3px;padding:6px 14px;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,0.85);
+  width:fit-content;
+}
+.hc-badge span{width:6px;height:6px;border-radius:50%;background:var(--gold3);box-shadow:0 0 8px var(--gold3);animation:blnk 2.5s infinite}
+@keyframes blnk{0%,100%{opacity:1}50%{opacity:.3}}
+.hc-text{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:rgba(255,255,255,0.7);font-weight:300;letter-spacing:.3px}
+
+/* right panel — content */
+.hero-content{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px 7% 80px 8%;
+  background:var(--off);
+  position:relative;
+}
+/* decorative vertical line */
+.hero-content::before{
+  content:'';position:absolute;left:0;top:15%;bottom:15%;
+  width:1px;background:linear-gradient(180deg,transparent,var(--line2) 30%,var(--line2) 70%,transparent);
+}
+.hero-label{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:2rem;display:flex;align-items:center;gap:10px;
+}
+.hero-label::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(3rem,5.5vw,5.2rem);
+  font-weight:300;line-height:1.1;
+  color:var(--navy);
+  margin-bottom:1.8rem;
+  letter-spacing:-.5px;
+}
+.hero-h1 em{font-style:italic;font-weight:600;color:var(--gold);display:block}
+.hero-h1 strong{font-weight:700;display:block}
+.hero-body{
+  font-size:.95rem;color:var(--muted);line-height:1.9;
+  max-width:420px;margin-bottom:3rem;font-weight:400;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4rem}
+.cta-fill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 32px;
+  background:var(--navy);color:var(--white);
+  border-radius:3px;font-size:.82rem;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:0 4px 20px rgba(10,22,40,.25);
+  transition:all .25s;
+}
+.cta-fill:hover{background:var(--navy2);box-shadow:0 8px 28px rgba(10,22,40,.35);transform:translateY(-1px)}
+.cta-fill svg{transition:transform .2s}
+.cta-fill:hover svg{transform:translateX(4px)}
+.cta-line{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 26px;
+  border:1px solid var(--line2);color:var(--body);
+  border-radius:3px;font-size:.82rem;font-weight:500;
+  text-decoration:none;transition:all .25s;
+}
+.cta-line:hover{border-color:var(--navy);color:var(--navy);background:var(--off2)}
+/* stats */
+.hero-stats{display:flex;gap:0;border-top:1px solid var(--line)}
+.hs{
+  flex:1;padding:1.8rem 0;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:4px;
+}
+.hs:last-child{border-right:none;padding-right:0}
+.hs:first-child{padding-left:0}
+.hs+.hs{padding-left:1.5rem}
+.hs-n{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1}
+.hs-l{font-size:.7rem;color:var(--faint);font-weight:500;text-transform:uppercase;letter-spacing:.8px;margin-top:3px}
+
+/* ─── MARQUEE ─── */
+.marquee{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:13px 0;overflow:hidden;background:var(--white);
+}
+.mtrack{display:flex;width:max-content;animation:mscroll 35s linear infinite}
+.mtrack:hover{animation-play-state:paused}
+@keyframes mscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mitem{
+  display:flex;align-items:center;gap:18px;padding:0 30px;
+  font-family:var(--serif);font-size:1.05rem;font-style:italic;
+  color:var(--faint);white-space:nowrap;font-weight:400;
+}
+.mitem b{font-style:normal;font-weight:600;color:var(--navy);font-family:var(--sans);font-size:.78rem;letter-spacing:.5px;text-transform:uppercase}
+.msep{color:var(--gold);font-size:.7rem}
+
+/* ─── SECTIONS ─── */
+section{padding:8rem 5%;position:relative}
+.s-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:.65rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;
+}
+.s-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold2)}
+h2.s-title{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:300;line-height:1.1;
+  color:var(--navy);margin-bottom:1rem;
+}
+h2.s-title em{font-style:italic;font-weight:600;color:var(--gold)}
+.s-body{font-size:.95rem;color:var(--muted);line-height:1.9;max-width:520px;font-weight:400}
+.s-divider{width:48px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold3));margin:2rem 0;border-radius:1px}
+
+/* ─── ABOUT ─── */
+.about{background:var(--white)}
+.about-wrap{display:grid;grid-template-columns:1fr 1px 1fr;gap:5rem;margin-top:5rem;align-items:start}
+.about-divider{background:var(--line);width:1px}
+.about-text p{font-size:.95rem;color:var(--muted);line-height:1.95;margin-top:1.2rem}
+.about-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:2rem}
+.atag{
+  padding:6px 16px;border:1px solid var(--line);border-radius:2px;
+  font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.3px;
+  background:var(--off);transition:all .2s;cursor:default;
+}
+.atag:hover{border-color:var(--gold2);color:var(--gold);background:var(--goldl)}
+.about-nums{display:flex;flex-direction:column;gap:0}
+.anum{
+  padding:24px 0;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:16px;
+  transition:all .2s;cursor:default;
+}
+.anum:first-child{padding-top:0}
+.anum:last-child{border-bottom:none}
+.anum:hover .an-v{color:var(--gold)}
+.an-v{font-family:var(--serif);font-size:2.8rem;font-weight:700;color:var(--navy);line-height:1;transition:color .3s;min-width:100px}
+.an-l{font-size:.82rem;color:var(--muted);font-weight:400;line-height:1.5}
+
+/* ─── PROGRAMMES ─── */
+.programmes{background:var(--off)}
+.prog-layout{margin-top:4rem}
+.prog-nav{
+  display:flex;gap:0;border-bottom:1px solid var(--line);
+  margin-bottom:3rem;
+}
+.ptab{
+  padding:12px 28px;border:none;background:transparent;cursor:pointer;
+  font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--muted);
+  letter-spacing:.3px;position:relative;transition:color .2s;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.ptab::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--navy);transform:scaleX(0);transition:transform .25s}
+.ptab.a{color:var(--navy)}
+.ptab.a::after{transform:scaleX(1)}
+.ptab:hover:not(.a){color:var(--body)}
+.pgrid{display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line)}
+.pgrid.s{display:grid}
+.pcard{
+  background:var(--white);padding:24px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:all .25s;cursor:default;position:relative;
+}
+.pcard:hover{background:var(--navy);z-index:1}
+.pcard:hover .pcard-name{color:var(--white)}
+.pcard:hover .pcard-meta{color:rgba(255,255,255,.5)}
+.pcard:hover .pb{opacity:.7}
+.pb{
+  display:inline-block;padding:3px 9px;font-family:var(--mono);
+  font-size:.58rem;letter-spacing:1px;text-transform:uppercase;
+  border-radius:2px;width:fit-content;transition:opacity .2s;
+}
+.bug{background:rgba(30,92,58,.08);color:var(--sage);border:1px solid rgba(30,92,58,.2)}
+.bpg{background:rgba(10,22,40,.07);color:var(--navy);border:1px solid rgba(10,22,40,.15)}
+.bphd{background:rgba(139,58,30,.07);color:var(--rust);border:1px solid rgba(139,58,30,.15)}
+.pcard-name{font-size:.9rem;font-weight:500;color:var(--body);line-height:1.4;transition:color .2s}
+.pcard-meta{font-size:.72rem;color:var(--faint);transition:color .2s}
+
+/* ─── CAMPUS ─── */
+.campus{background:var(--navy);overflow:hidden;position:relative}
+.campus::after{content:'1995';position:absolute;right:-2%;bottom:-5%;font-family:var(--serif);font-size:28vw;font-weight:700;font-style:italic;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.03);line-height:1;pointer-events:none;user-select:none}
+.campus .s-eyebrow{color:var(--gold3)}
+.campus h2.s-title{color:var(--white)}
+.campus h2.s-title em{color:var(--gold3)}
+.campus .s-body{color:rgba(255,255,255,.45)}
+.campus .s-divider{background:linear-gradient(90deg,var(--gold),transparent)}
+.gal{display:grid;gap:3px;margin-top:4rem}
+.grow1{display:grid;grid-template-columns:5fr 3fr 3fr;gap:3px}
+.grow2{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3px}
+.gf{position:relative;overflow:hidden;background:var(--navy2)}
+.gf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,filter .5s;filter:brightness(.55) saturate(.75)}
+.gf:hover img{transform:scale(1.06);filter:brightness(.8) saturate(1)}
+.gf.h460{height:460px}
+.gf.h225{height:225px}
+.gf.h170{height:170px}
+.gov{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:20px 22px;
+  background:linear-gradient(to top,rgba(10,22,40,.9) 0%,transparent 100%);
+  transform:translateY(6px);opacity:0;transition:all .35s;
+}
+.gf:hover .gov{opacity:1;transform:translateY(0)}
+.gtag{font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold3);margin-bottom:4px}
+.gname{font-family:var(--serif);font-size:.95rem;font-weight:600;color:var(--white)}
+
+/* events row */
+.evrow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:4rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden}
+.evcard{
+  padding:28px 24px;background:transparent;
+  border-right:1px solid rgba(255,255,255,.06);
+  transition:background .25s;cursor:default;
+}
+.evcard:last-child{border-right:none}
+.evcard:hover{background:rgba(255,255,255,.04)}
+.ev-date{font-family:var(--mono);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold3);margin-bottom:10px}
+.ev-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:6px;line-height:1.3}
+.ev-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.6}
+
+/* ─── PORTAL / FEATURES ─── */
+.portal{background:var(--white)}
+.portal-layout{display:grid;grid-template-columns:1fr 1px 1fr;gap:6rem;margin-top:5rem;align-items:start}
+.portal-div{background:var(--line)}
+.feat-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.feat{
+  display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);
+  align-items:flex-start;cursor:default;transition:all .2s;
+}
+.feat:hover{padding-left:6px}
+.feat-num{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:1px;min-width:24px;margin-top:2px}
+.feat-body h4{font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:4px;transition:color .2s}
+.feat-body p{font-size:.8rem;color:var(--muted);line-height:1.7}
+.feat:hover .feat-body h4{color:var(--gold)}
+.portal-access{
+  position:sticky;top:100px;
+  background:var(--navy);border-radius:6px;
+  padding:36px;
+  box-shadow:0 20px 60px rgba(10,22,40,.2);
+  overflow:hidden;
+}
+.portal-access::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold3))}
+.pa-label{font-family:var(--mono);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold3);margin-bottom:16px}
+.pa-title{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--white);margin-bottom:8px;line-height:1.2}
+.pa-title em{font-style:italic;font-weight:600;color:var(--gold3)}
+.pa-sub{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:28px}
+.pa-checklist{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.pa-check{display:flex;align-items:center;gap:12px;font-size:.82rem;color:rgba(255,255,255,.65)}
+.pa-check::before{content:'';width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gold3);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(212,168,67,.1)}
+.pa-btn{
+  display:block;padding:14px 24px;text-align:center;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  color:var(--navy);border-radius:4px;font-weight:700;font-size:.82rem;
+  text-decoration:none;letter-spacing:.5px;text-transform:uppercase;
+  transition:all .2s;box-shadow:0 4px 20px rgba(184,136,42,.4);
+}
+.pa-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(184,136,42,.5)}
+.pa-hint{text-align:center;font-size:.75rem;color:rgba(255,255,255,.3);margin-top:12px}
+.pa-hint a{color:var(--gold3);text-decoration:none}
+
+/* ─── CONTACT ─── */
+.contact{background:var(--off)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;margin-top:5rem;align-items:start}
+.cinfo-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);margin-top:2rem}
+.ci{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid var(--line);
+  cursor:default;transition:all .2s;
+}
+.ci:hover{padding-left:4px}
+.ci-icon{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  background:var(--white);transition:all .2s;
+}
+.ci:hover .ci-icon{border-color:var(--gold2);background:var(--goldl)}
+.ci-text label{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.ci-text span{font-size:.88rem;font-weight:400;color:var(--body)}
+.cform{
+  background:var(--white);border:1px solid var(--line);border-radius:6px;
+  padding:40px;
+  box-shadow:0 4px 40px rgba(14,12,9,.06);
+  position:relative;overflow:hidden;
+}
+.cform::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold3))}
+.cform-title{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:var(--navy);margin-bottom:6px}
+.cform-title em{font-style:italic;font-weight:600}
+.cform-sub{font-size:.8rem;color:var(--faint);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fl label{font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.fl input,.fl select,.fl textarea{
+  padding:12px 14px;border:1px solid var(--line);
+  border-radius:3px;background:var(--off);color:var(--body);
+  font-family:var(--sans);font-size:.88rem;outline:none;transition:all .2s;resize:none;
+}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--gold2);background:var(--white);box-shadow:0 0 0 3px rgba(184,136,42,.08)}
+.fl textarea{min-height:100px}
+.fsb{
+  width:100%;padding:14px 24px;
+  background:var(--navy);color:var(--white);
+  border:none;border-radius:3px;
+  font-family:var(--sans);font-size:.82rem;font-weight:600;
+  letter-spacing:.5px;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+  box-shadow:0 4px 18px rgba(10,22,40,.2);
+}
+.fsb:hover{background:var(--navy2);box-shadow:0 8px 26px rgba(10,22,40,.3);transform:translateY(-1px)}
+#fok{display:none;text-align:center;padding:.8rem;color:var(--sage);font-weight:600;font-size:.85rem;margin-top:8px}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--navy);
+  padding:5rem 5% 2.5rem;
+  position:relative;overflow:hidden;
+}
+footer::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:rgba(255,255,255,.06)}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;padding-bottom:4rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.foot-brand{}
+.foot-crest{display:flex;align-items:center;gap:12px;margin-bottom:1.4rem}
+.fc-circle{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(212,168,67,.5);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--gold3);background:rgba(212,168,67,.06)}
+.fc-name{display:flex;flex-direction:column;line-height:1}
+.fc-name span:first-child{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--white)}
+.fc-name span:last-child{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold3);margin-top:2px}
+.foot-brand p{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.9;max-width:260px}
+.foot-col h4{font-family:var(--mono);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.4rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col ul a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.83rem;font-weight:400;transition:color .2s}
+.foot-col ul a:hover{color:var(--gold3)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:2rem}
+.foot-bottom p{font-size:.75rem;color:rgba(255,255,255,.2)}
+.naac-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:3px;
+  border:1px solid rgba(212,168,67,.25);
+  font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold3);background:rgba(212,168,67,.04);
+}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.1s}.rv[data-d="2"]{transition-delay:.2s}
+.rv[data-d="3"]{transition-delay:.3s}.rv[data-d="4"]{transition-delay:.4s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-img{height:55vh;min-height:400px}
+  .about-wrap,.portal-layout,.contact-grid{grid-template-columns:1fr}
+  .about-divider,.portal-div{display:none}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .grow1{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-center,.nav-r{display:none}
+  .hbg{display:flex}
+  section{padding:5rem 5%}
+  .hero-content{padding:60px 5% 50px}
+  .hero-stats{flex-wrap:wrap}
+  .hs{min-width:50%}
+  .grow1,.grow2{grid-template-columns:1fr 1fr}
+  .evrow{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .prog-nav{overflow-x:auto}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:2.8rem}
+  .grow1,.grow2{grid-template-columns:1fr}
+  .evrow{grid-template-columns:1fr}
+}
+.vid-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(10,22,40,.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:5%;animation:mfadein .25s ease}
+.vid-modal.open{display:flex}
+@keyframes mfadein{from{opacity:0}to{opacity:1}}
+.vid-box{position:relative;width:100%;max-width:900px;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.8);animation:mscalein .3s cubic-bezier(.16,1,.3,1)}
+@keyframes mscalein{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.vid-box iframe{width:100%;height:100%;border:none;display:block}
+.vid-close{position:absolute;top:-48px;right:0;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.vid-close:hover{background:rgba(255,255,255,.22)}
+.gf.is-video{cursor:pointer}
+.gf.is-video .play-btn{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.play-ring{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+.play-ring svg{margin-left:4px}
+.gf.is-video:hover .play-ring{transform:scale(1.12);box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.vid-badge{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:3px;background:rgba(10,22,40,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);font-family:var(--mono);font-size:.58rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3)}
+.vid-badge::before{content:'▶';font-size:.55rem;color:var(--gold3)}
+
+/* ── DARK MODE VARIABLES ── */
+[data-theme="dark"]{
+  --white:#141210;
+  --off:#1a1815;
+  --off2:#211e1a;
+  --off3:#282420;
+  --body:#e8e0d4;
+  --muted:#8a7e70;
+  --faint:#4a4238;
+  --line:#2e2820;
+  --line2:#3a3228;
+  --navy:#c8a86a;
+  --navy2:#d4b87a;
+  --gold:#c8a048;
+  --gold2:#d4b050;
+  --gold3:#dcc070;
+  --goldl:#2a2010;
+  --sage:#3aaa6a;
+  --red:#e06060;
+  --green:#3aaa6a;
+}
+
+/* Dark mode nav/sidebar/topbar */
+[data-theme="dark"] nav.up{
+  background:rgba(20,18,16,0.95);
+  border-color:var(--line);
+}
+[data-theme="dark"] .auth-img-overlay{
+  background:linear-gradient(to right,rgba(10,8,6,.8) 0%,rgba(10,8,6,.3) 100%),
+             linear-gradient(to top,rgba(10,8,6,.9) 0%,transparent 60%);
+}
+[data-theme="dark"] .sidebar{background:#0e0c0a}
+[data-theme="dark"] .topbar{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .glass-card{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .stat-card{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .grades-table tbody tr:hover td{background:var(--off)}
+[data-theme="dark"] .input-wrap input,
+[data-theme="dark"] .input-wrap select,
+[data-theme="dark"] .fl input,
+[data-theme="dark"] .fl select,
+[data-theme="dark"] .fl textarea{background:var(--off2);border-color:var(--line2);color:var(--body)}
+[data-theme="dark"] .role-card{background:var(--off2);border-color:var(--line2)}
+[data-theme="dark"] .auth-panel{background:var(--white)}
+[data-theme="dark"] .schedule-item{background:var(--off);border-color:var(--line)}
+[data-theme="dark"] .todo-item{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .todo-item.todo-done{background:var(--off)}
+[data-theme="dark"] .day-chip{background:var(--off2);border-color:var(--line2);color:var(--muted)}
+[data-theme="dark"] .cal-day{background:var(--off2)}
+[data-theme="dark"] .profile-chip{background:var(--off)}
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .todo-input,
+[data-theme="dark"] .todo-deadline-input{background:var(--off2);border-color:var(--line2);color:var(--body)}
+[data-theme="dark"] .gpa-badge{background:var(--off2);border-color:var(--line2)}
+[data-theme="dark"] .ptab{color:var(--muted)}
+[data-theme="dark"] .pcard{background:var(--white)}
+[data-theme="dark"] .pcard:hover{background:#0e0c0a}
+[data-theme="dark"] .pgrid{background:var(--line)}
+[data-theme="dark"] .atag{background:var(--off2);border-color:var(--line2)}
+[data-theme="dark"] .evcard:hover{background:rgba(255,255,255,.03)}
+[data-theme="dark"] footer{background:#0e0c0a}
+[data-theme="dark"] #mnav{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] #mnav a{border-color:var(--line)}
+
+/* Theme toggle button */
+.theme-toggle{
+  background:none;border:1px solid var(--line2);border-radius:3px;
+  padding:7px 10px;cursor:pointer;font-size:.9rem;
+  transition:all .2s;line-height:1;
+}
+.theme-toggle:hover{border-color:var(--gold2);background:var(--goldl)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-l">
+    <div class="nav-crest">E</div>
+    <div class="nav-wordmark">
+      <span>EduNexus</span>
+      <span>University</span>
+    </div>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#campus">Campus</a></li>
+    <li><a href="#portal">Portal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+    <a href="#" class="nav-signin" onclick="goToLogin()">Sign In</a>
+<a href="#" class="nav-apply" onclick="goToLogin()">Apply Now</a>
+  </div>
+  <button class="hbg" onclick="tN()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div id="mnav">
+  <a href="#about" onclick="cN()">About</a>
+  <a href="#programmes" onclick="cN()">Programmes</a>
+  <a href="#campus" onclick="cN()">Campus</a>
+  <a href="#portal" onclick="cN()">Portal</a>
+  <a href="#contact" onclick="cN()">Contact</a>
+  <a href="#" class="apply-m" onclick="goToLogin()">Apply Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200&q=85" alt="University Campus" id="heroImg"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-caption">
+      <div class="hc-badge"><span></span>Admissions Open 2026–27</div>
+      <div class="hc-text">Hyderabad, India</div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-label">Excellence Since 1995</div>
+    <h1 class="hero-h1">
+      Where Minds<br/>
+      <em>Flourish,</em>
+      <strong>Leaders Rise.</strong>
+    </h1>
+    <p class="hero-body">EduNexus University offers a transformative education across 50+ programmes — engineering, sciences, management and beyond — equipping graduates to lead with purpose and impact.</p>
+    <div class="hero-ctas">
+      <a href="#programmes" class="cta-fill">
+        Explore Programmes
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="cta-line" onclick="goToLogin()">Student Portal →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Programmes</div></div>
+      <div class="hs"><div class="hs-n">12K+</div><div class="hs-l">Students</div></div>
+      <div class="hs"><div class="hs-n">95%</div><div class="hs-l">Placement</div></div>
+      <div class="hs"><div class="hs-n">30 Yrs</div><div class="hs-l">Excellence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mtrack">
+    <div class="mitem"><b>Engineering</b><span class="msep">◆</span><em>Excellence in Technology</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Management</b><span class="msep">◆</span><em>Leadership & Innovation</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Sciences</b><span class="msep">◆</span><em>Research & Discovery</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Doctoral</b><span class="msep">◆</span><em>Advancing Knowledge</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Pharmacy</b><span class="msep">◆</span><em>Healthcare & Wellness</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Biotechnology</b><span class="msep">◆</span><em>Life Sciences</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Engineering</b><span class="msep">◆</span><em>Excellence in Technology</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Management</b><span class="msep">◆</span><em>Leadership & Innovation</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Sciences</b><span class="msep">◆</span><em>Research & Discovery</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Doctoral</b><span class="msep">◆</span><em>Advancing Knowledge</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Pharmacy</b><span class="msep">◆</span><em>Healthcare & Wellness</em><span class="msep">◆</span></div>
+    <div class="mitem"><b>Biotechnology</b><span class="msep">◆</span><em>Life Sciences</em><span class="msep">◆</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="rv"><div class="s-eyebrow">Our Legacy</div></div>
+  <div class="rv" data-d="1"><h2 class="s-title">Built on a Century<br/>of <em>Academic Tradition</em></h2></div>
+  <div class="rv" data-d="2"><div class="s-divider"></div><p class="s-body">Three decades of nurturing excellence, driving innovation, and producing leaders who define industries across India and the world.</p></div>
+  <div class="about-wrap">
+    <div class="about-text rv" data-d="2">
+      <p>Founded in 1995, EduNexus has grown from a single engineering college into a sprawling academic institution trusted by thousands of students and their families. Our commitment to research-driven education, industry-aligned curriculum, and holistic student development sets us apart.</p>
+      <p>With state-of-the-art laboratories, distinguished faculty holding international credentials, and deep industry partnerships with 85+ organisations, every EduNexus graduate is equipped to make a meaningful difference in the world.</p>
+      <div class="about-tags">
+        <span class="atag">Research Driven</span>
+        <span class="atag">Industry Partnerships</span>
+        <span class="atag">NAAC A+</span>
+        <span class="atag">Expert Faculty</span>
+        <span class="atag">Modern Infrastructure</span>
+        <span class="atag">Global Exposure</span>
+      </div>
+    </div>
+    <div class="about-divider"></div>
+    <div class="about-nums rv" data-d="3">
+      <div class="anum"><div class="an-v">500+</div><div class="an-l">Expert faculty members with international credentials</div></div>
+      <div class="anum"><div class="an-v">200+</div><div class="an-l">Research publications and patents every year</div></div>
+      <div class="anum"><div class="an-v">85+</div><div class="an-l">Industry partners and active MoUs</div></div>
+      <div class="anum"><div class="an-v">30K+</div><div class="an-l">Alumni leading organisations worldwide</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="programmes" id="programmes">
+  <div class="rv"><div class="s-eyebrow">Academics</div></div>
+  <div class="rv" data-d="1"><h2 class="s-title">Discover Your<br/><em>Programme</em></h2></div>
+  <div class="rv" data-d="2"><div class="s-divider"></div><p class="s-body">From foundational undergraduate degrees to advanced doctoral research — a programme for every ambition.</p></div>
+  <div class="prog-layout rv" data-d="3">
+    <div class="prog-nav">
+      <button class="ptab a" onclick="swT('ug',this)">Undergraduate</button>
+      <button class="ptab" onclick="swT('pg',this)">Postgraduate</button>
+      <button class="ptab" onclick="swT('phd',this)">Doctoral</button>
+    </div>
+    <div class="pgrid s" id="pg-ug">
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Computer Science</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech AI & Machine Learning</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Cybersecurity</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Data Science</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Mechanical Engineering</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Civil Engineering</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Electrical Engineering</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Tech Electronics & Comm.</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">BBA Business Administration</div><div class="pcard-meta">3 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">BCA Computer Applications</div><div class="pcard-meta">3 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Pharm Pharmacy</div><div class="pcard-meta">4 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bug">UG</span><div class="pcard-name">B.Sc Nursing</div><div class="pcard-meta">4 Years · Full Time</div></div>
+    </div>
+    <div class="pgrid" id="pg-pg">
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">MBA Business Administration</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Tech Computer Science</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Tech AI & Data Science</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">MCA Computer Applications</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Sc Physics</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Sc Chemistry</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Sc Mathematics</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Sc Biotechnology</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Tech Mechanical Engg.</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.A English Literature</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.Sc Agronomy</div><div class="pcard-meta">2 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bpg">PG</span><div class="pcard-name">M.A Economics</div><div class="pcard-meta">2 Years · Full Time</div></div>
+    </div>
+    <div class="pgrid" id="pg-phd">
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Computer Science & Engg.</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Mechanical Engineering</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Civil Engineering</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Electrical & Electronics</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Biotechnology</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Physics</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Chemistry</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Mathematics</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Management Studies</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Agriculture</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Zoology</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+      <div class="pcard"><span class="pb bphd">Ph.D</span><div class="pcard-name">Computer Applications</div><div class="pcard-meta">3–5 Years · Full Time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS -->
+<section class="campus" id="campus">
+  <div class="rv"><div class="s-eyebrow">Campus Life</div></div>
+  <div class="rv" data-d="1"><h2 class="s-title">A Campus Alive<br/>with <em>Possibility</em></h2></div>
+  <div class="rv" data-d="2"><div class="s-divider"></div><p class="s-body">Culture, sports, innovation and celebration — life at EduNexus extends far beyond the lecture hall.</p></div>
+  <div class="gal rv" data-d="3">
+    <div class="grow1">
+      <div class="gf h460"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=85" alt="Cultural Fest"/><div class="gov"><div class="gtag">Annual Cultural Fest</div><div class="gname">Nexus Utsav 2026</div></div></div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <!-- <div class="gf h225"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=85" alt="Sports"/><div class="gov"><div class="gtag">Sports</div><div class="gname">Annual Sports Week</div></div></div> -->
+         <div class="gf h225 is-video" onclick="openVid('https://www.youtube.com/embed/qWTm6z4OKXM?autoplay=1&rel=0')">
+  <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=85" alt="Sports" style="filter:brightness(.55) saturate(.75)"/>
+  <div class="vid-badge">Video</div>
+  <div class="play-btn"><div class="play-ring"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0a1628"><polygon points="6,3 20,12 6,21"/></svg></div></div>
+  <div class="gov"><div class="gtag">Sports</div><div class="gname">Annual Sports Week</div></div>
+</div>
+        <div class="gf h225"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=85" alt="Lab"/><div class="gov"><div class="gtag">Research</div><div class="gname">State-of-Art Labs</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div class="gf h225"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=85" alt="Lecture"/><div class="gov"><div class="gtag">Academics</div><div class="gname">World-Class Learning</div></div></div>
+        <!-- <div class="gf h225"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=85" alt="Tech"/><div class="gov"><div class="gtag">Innovation</div><div class="gname">Tech Symposium</div></div></div> -->
+      <div class="gf h225 is-video" onclick="openVid('https://www.youtube.com/embed/wqdNQgDybLg?autoplay=1&rel=0')">
+  <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=85" alt="Tech" style="filter:brightness(.55) saturate(.75)"/>
+  <div class="vid-badge">Video</div>
+  <div class="play-btn"><div class="play-ring"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0a1628"><polygon points="6,3 20,12 6,21"/></svg></div></div>
+  <div class="gov"><div class="gtag">Innovation</div><div class="gname">Tech Symposium</div></div>
+</div>
+      </div>
+    </div>
+    <div class="grow2">
+      <!-- <div class="gf h170"><img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&q=85" alt="Grad"/><div class="gov"><div class="gtag">Ceremony</div><div class="gname">Convocation Day</div></div></div> -->
+      <div class="gf h170 is-video" onclick="openVid('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0')">
+  <img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400&q=85" alt="Grad" style="filter:brightness(.55) saturate(.75)"/>
+  <div class="vid-badge">Video</div>
+  <div class="play-btn"><div class="play-ring"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0a1628"><polygon points="6,3 20,12 6,21"/></svg></div></div>
+  <div class="gov"><div class="gtag">Ceremony</div><div class="gname">Convocation Day</div></div>
+</div>
+      <div class="gf h170"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=85" alt="Holi"/><div class="gov"><div class="gtag">Festivals</div><div class="gname">Holi Celebrations</div></div></div>
+      <div class="gf h170"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=85" alt="Basketball"/><div class="gov"><div class="gtag">Athletics</div><div class="gname">Inter-college Games</div></div></div>
+      <div class="gf h170"><img src=https://tse1.mm.bing.net/th/id/OIP.zKKK_uX1Kbbsk2Zj5gjlegHaE7?rs=1&pid=ImgDetMain&o=7&rm=3  alt="Graduation"/><div class="gov"><div class="gtag">Milestones</div><div class="gname">Graduation 2025</div></div></div>
+    </div>
+  </div>
+  <div class="evrow rv" data-d="4">
+    <div class="evcard"><div class="ev-date">Mar 25, 2026</div><div class="ev-title">Holi Celebration</div><div class="ev-desc">Colors, music & festivities across campus</div></div>
+    <div class="evcard"><div class="ev-date">Apr 15, 2026</div><div class="ev-title">Sports Week 2026</div><div class="ev-desc">Cricket, Basketball, Football & more</div></div>
+    <div class="evcard"><div class="ev-date">May 05, 2026</div><div class="ev-title">Tech Symposium</div><div class="ev-desc">Hackathons, paper presentations & demos</div></div>
+    <div class="evcard"><div class="ev-date">Jun 10, 2026</div><div class="ev-title">Convocation 2026</div><div class="ev-desc">Annual graduation ceremony</div></div>
+  </div>
+</section>
+
+<!-- PORTAL -->
+<section class="portal" id="portal">
+  <div class="rv"><div class="s-eyebrow">Student Portal</div></div>
+  <div class="rv" data-d="1"><h2 class="s-title">Your Campus,<br/><em>Digitized</em></h2></div>
+  <div class="rv" data-d="2"><div class="s-divider"></div><p class="s-body">One seamless platform connecting students, teachers, and administration.</p></div>
+  <div class="portal-layout">
+    <div class="feat-list rv" data-d="3">
+      <div class="feat"><div class="feat-num">01</div><div class="feat-body"><h4>Smart Dashboards</h4><p>Real-time attendance, grades, and schedule all in one place for every role.</p></div></div>
+      <div class="feat"><div class="feat-num">02</div><div class="feat-body"><h4>AI Powered Tools</h4><p>Intelligent chatbot support and smart academic recommendations.</p></div></div>
+      <div class="feat"><div class="feat-num">03</div><div class="feat-body"><h4>Task Management</h4><p>To-do lists with deadlines, teacher assignments, and a praise system.</p></div></div>
+      <div class="feat"><div class="feat-num">04</div><div class="feat-body"><h4>Leave Management</h4><p>Students apply digitally, teachers review and approve instantly.</p></div></div>
+      <div class="feat"><div class="feat-num">05</div><div class="feat-body"><h4>Digital Library</h4><p>Thousands of e-books and study resources accessible anytime.</p></div></div>
+      <div class="feat"><div class="feat-num">06</div><div class="feat-body"><h4>Secure Role Access</h4><p>Personalised portals for students, teachers and admins with JWT auth.</p></div></div>
+    </div>
+    <div class="portal-div"></div>
+    <div class="rv" data-d="4">
+      <div class="portal-access">
+        <div class="pa-label">Student Portal</div>
+        <div class="pa-title">Sign in to your<br/><em>Dashboard</em></div>
+        <div class="pa-sub">Access everything you need — attendance, grades, tasks, library and more — from one place.</div>
+        <div class="pa-checklist">
+          <div class="pa-check"><div class="pa-check" style="width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.4);display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--gold3)">✓</div> View live attendance & grade reports</div>
+          <div class="pa-check"><div class="pa-check" style="width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.4);display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--gold3)">✓</div> Manage tasks and deadlines</div>
+          <div class="pa-check"><div class="pa-check" style="width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.4);display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--gold3)">✓</div> Apply for leave with one click</div>
+          <div class="pa-check"><div class="pa-check" style="width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.4);display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--gold3)">✓</div> Chat with the AI academic assistant</div>
+          <div class="pa-check"><div class="pa-check" style="width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.4);display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--gold3)">✓</div> Browse the digital library</div>
+        </div>
+        <a href="#" class="pa-btn" onclick="goToLogin()">Sign In to Portal</a>
+<p class="pa-hint">New student? <a href="#" onclick="goToLogin()">Register your account</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="rv"><div class="s-eyebrow">Admissions</div></div>
+  <div class="rv" data-d="1"><h2 class="s-title">Begin Your<br/><em>Journey Here</em></h2></div>
+  <div class="rv" data-d="2"><div class="s-divider"></div><p class="s-body">Our admissions team is ready to answer every question and guide you through the application process.</p></div>
+  <div class="contact-grid">
+    <div class="rv" data-d="2">
+      <div class="cinfo-list">
+        <div class="ci"><div class="ci-icon">📍</div><div class="ci-text"><label>Campus Address</label><span>Knowledge Park, Hyderabad 500032, Telangana</span></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div class="ci-text"><label>Admissions Helpline</label><span>+91 40 1234 5678</span></div></div>
+        <div class="ci"><div class="ci-icon">✉️</div><div class="ci-text"><label>Email</label><span>admissions@edunexus.edu.in</span></div></div>
+        <div class="ci"><div class="ci-icon">🕐</div><div class="ci-text"><label>Office Hours</label><span>Monday – Saturday, 9:00 AM – 5:00 PM</span></div></div>
+      </div>
+    </div>
+    <div class="cform rv" data-d="3">
+      <div class="cform-title">Send a <em>Message</em></div>
+      <div class="cform-sub">We typically respond within one business day.</div>
+      <div class="form-row">
+        <div class="fl"><label>Full Name</label><input type="text" placeholder="Your full name"/></div>
+        <div class="fl"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+      </div>
+      <div class="fl"><label>Subject</label>
+        <select>
+          <option>Admission Enquiry</option>
+          <option>Programme Information</option>
+          <option>Scholarship</option>
+          <option>Campus Visit</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fl"><label>Message</label><textarea placeholder="Tell us how we can help you..."></textarea></div>
+      <button class="fsb" onclick="sf()">Send Message</button>
+      <div id="fok">✓ Message received. We'll be in touch shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="foot-crest">
+        <div class="fc-circle">E</div>
+        <div class="fc-name"><span>EduNexus</span><span>University</span></div>
+      </div>
+      <p>Shaping tomorrow's leaders through excellence in education, research, and innovation. Established 1995, Hyderabad.</p>
+    </div>
+    <div class="foot-col"><h4>Programmes</h4><ul><li><a href="#programmes">Engineering</a></li><li><a href="#programmes">Management</a></li><li><a href="#programmes">Sciences</a></li><li><a href="#programmes">Doctoral</a></li></ul></div>
+    <div class="foot-col"><h4>Campus</h4><ul><li><a href="#about">About Us</a></li><li><a href="#campus">Campus Life</a></li><li><a href="#campus">Events</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Portal</h4><ul><li><a href="#" onclick="goToLogin()">Student Login</a></li>
+<li><a href="#" onclick="goToLogin()">Teacher Login</a></li>
+<li><a href="#" onclick="goToLogin()">Admin Login</a></li>
+<li><a href="#" onclick="goToLogin()">Register</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 EduNexus University. All rights reserved.</p>
+    <div class="naac-badge">◆ NAAC A+ Accredited Institution</div>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="vid-modal" id="vidModal" onclick="closeVid(event)">
+  <div class="vid-box">
+    <button class="vid-close" onclick="closeVid(null)">✕</button>
+    <iframe id="vidFrame" src="" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('up',scrollY>30));
+function tN(){document.getElementById('mnav').classList.toggle('o')}
+function cN(){document.getElementById('mnav').classList.remove('o')}
+function swT(id,btn){
+  document.querySelectorAll('.pgrid').forEach(g=>g.classList.remove('s'));
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('a'));
+  document.getElementById('pg-'+id).classList.add('s');btn.classList.add('a');
+}
+function sf(){
+  document.getElementById('fok').style.display='block';
+  setTimeout(()=>document.getElementById('fok').style.display='none',4000);
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:0.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+// subtle hero image zoom
+setTimeout(()=>{const img=document.getElementById('heroImg');if(img)img.style.transform='scale(1)'},100);
+function openVid(url){
+  document.getElementById('vidFrame').src=url;
+  document.getElementById('vidModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeVid(e){
+  if(e&&e.target!==document.getElementById('vidModal'))return;
+  document.getElementById('vidFrame').src='';
+  document.getElementById('vidModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVid(null)});
+
+function goToLogin(){
+  window.location.href = 'index.html?login=1';
+}
+</script>
+</body>
+</html>

@@ -202,6 +202,9 @@ function logoutCleanup() {
   dashboardData = {};
   $('auth-page').classList.add('active');
   $('dashboard-page').classList.remove('active');
+  // Force hide dashboard, force show auth
+  $('dashboard-page').style.display = 'none';
+  $('auth-page').style.display = '';
 }
 
 $('logout-btn').addEventListener('click', () => {
@@ -213,6 +216,11 @@ $('logout-btn').addEventListener('click', () => {
 // BOOTSTRAP DASHBOARD
 // ─────────────────────────────────────────
 async function bootstrapDashboard() {
+  // Safety check — never run without a valid token
+  if (!localStorage.getItem('edunexus_token') || !localStorage.getItem('edunexus_user')) {
+    logoutCleanup();
+    return;
+  }
   const { full_name, role } = currentUser;
   const initials = getInitials(full_name);
 
@@ -862,17 +870,18 @@ function navigateTo(viewId) {
   const titles = {
     overview: 'Dashboard', attendance: 'Attendance', grades: 'Grades',
     schedule: 'Schedule', classlist: 'Class List', gradeinput: 'Grade Input',
-    users: 'User Management', reports: 'Reports'
+    users: 'User Management', reports: 'Reports',todos: 'To-Do List'
   };
   $('page-title').textContent = titles[viewId] || 'Dashboard';
   closeSidebar();
 
   const role = currentUser?.role;
-  if (role === 'student') {
+ if (role === 'student') {
     if (viewId === 'attendance' && !dashboardData.attendance) fetchAndRenderAttendance();
     if (viewId === 'grades'     && !dashboardData.grades)     fetchAndRenderGrades();
     if (viewId === 'schedule'   && !dashboardData.schedule)   fetchAndRenderSchedule();
-  }
+}
+if (viewId === 'todos') setTimeout(() => fetchAndRenderTodos('todo-container'), 300);
   if (role === 'teacher') {
     if ((viewId === 'classlist' || viewId === 'gradeinput') && !dashboardData.courses) {
       fetchTeacherCourses().then(() => {
@@ -922,14 +931,253 @@ if (classFilterEl)   classFilterEl.addEventListener('change', () => fetchAndRend
 // INIT — restore session
 // ─────────────────────────────────────────
 (function init() {
-  const storedUser  = localStorage.getItem('edunexus_user');
-  const storedToken = localStorage.getItem('edunexus_token');
-  if (storedUser && storedToken) {
-    try {
-      currentUser = JSON.parse(storedUser);
-      bootstrapDashboard();
-    } catch {
-      logoutCleanup();
-    }
+  const token = localStorage.getItem('edunexus_token');
+  const user  = localStorage.getItem('edunexus_user');
+  if (!token || !user) return;
+
+  // Check URL param — landing page will send ?login=1
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('login') === '1') {
+    // came from landing — clear token, show form, clean URL
+    localStorage.removeItem('edunexus_token');
+    localStorage.removeItem('edunexus_user');
+    history.replaceState(null, '', 'index.html');
+    return;
+  }
+
+  try {
+    currentUser = JSON.parse(user);
+    bootstrapDashboard();
+  } catch {
+    logoutCleanup();
   }
 })();
+
+// ══════════════════════════════════════════════
+//  TODO LIST
+// ══════════════════════════════════════════════
+
+async function fetchAndRenderTodos(containerId) {
+    const container = document.getElementById(containerId);
+    console.log('container:', container);
+    if (!container) return;
+    try {
+        const todos = await apiFetch('/todos');
+        console.log('todos:', todos);
+        renderTodoList(container, todos);
+    } catch(e) { 
+        console.log('error:', e);
+        container.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Failed to load tasks.</p>'; 
+    }
+}
+
+function renderTodoList(container, todos) {
+    const pending = todos.filter(t => !t.completed);
+    const done = todos.filter(t => t.completed);
+    container.innerHTML = `
+        <div class="todo-input-row">
+            <input type="text" id="todo-input" placeholder="Add a new task..." class="todo-input"/>
+            <input type="datetime-local" id="todo-deadline" class="todo-deadline-input"/>
+            <button onclick="addTodo()" class="todo-add-btn">+ Add</button>
+        </div>
+        <div class="todo-items" id="todo-items">
+           ${pending.length === 0 && done.length === 0 ? '<p class="todo-empty">No tasks given yet. Add one above! 📋</p>' : ''}
+            ${pending.map(t => todoItemHTML(t)).join('')}
+            ${done.length > 0 ? `<div class="todo-divider">✓ Completed (${done.length})</div>` : ''}
+            ${done.map(t => todoItemHTML(t)).join('')}
+        </div>
+    `;
+}
+
+function todoItemHTML(t) {
+    const deadlineStr = t.deadline ? new Date(t.deadline).toLocaleString('en-IN', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+    const overdueClass = t.overdue ? 'todo-overdue' : '';
+    const doneClass = t.completed ? 'todo-done' : '';
+    return `
+        <div class="todo-item ${doneClass} ${overdueClass}" id="todo-${t.id}">
+            <button class="todo-check" onclick="toggleTodo(${t.id})" title="${t.completed ? 'Mark incomplete' : 'Mark complete'}">
+                ${t.completed ? '✓' : ''}
+            </button>
+            <div class="todo-text">
+                <span class="todo-title">${t.title}</span>
+                ${t.description ? `<span class="todo-desc">${t.description}</span>` : ''}
+                ${deadlineStr ? `<span class="todo-deadline ${t.overdue ? 'overdue-text' : ''}">${t.overdue ? '⚠ Overdue · ' : '📅 '}${deadlineStr}</span>` : ''}
+            </div>
+            <button class="todo-delete" onclick="deleteTodo(${t.id})" title="Delete">✕</button>
+        </div>
+    `;
+}
+
+async function addTodo() {
+    const input = document.getElementById('todo-input');
+    const deadlineInput = document.getElementById('todo-deadline');
+    const title = input.value.trim();
+    if (!title) { showToast('Please enter a task title', 'error'); return; }
+    const deadline = deadlineInput.value || null;
+    try {
+        let url = `/todos?title=${encodeURIComponent(title)}`;
+        if (deadline) url += `&deadline=${encodeURIComponent(deadline)}`;
+        await apiFetch(url, { method: 'POST' });
+        input.value = ''; deadlineInput.value = '';
+        const containerId = document.querySelector('.todo-input-row')?.closest('[id]')?.id;
+        await fetchAndRenderTodos(containerId || 'todo-container');
+        showToast('Task added!', 'success');
+    } catch(e) { showToast('Failed to add task', 'error'); }
+}
+
+async function toggleTodo(id) {
+    try {
+        const res = await apiFetch(`/todos/${id}/complete`, { method: 'PATCH' });
+        if (res.praise) {
+            showPraise();
+        }
+        const containerId = document.querySelector(`#todo-${id}`)?.closest('[id]')?.id;
+        await fetchAndRenderTodos(containerId || 'todo-container');
+    } catch(e) { showToast('Failed to update task', 'error'); }
+}
+
+async function deleteTodo(id) {
+    try {
+        await apiFetch(`/todos/${id}`, { method: 'DELETE' });
+        const containerId = document.querySelector(`#todo-${id}`)?.closest('[id]')?.id;
+        await fetchAndRenderTodos(containerId || 'todo-container');
+        showToast('Task deleted', 'info');
+    } catch(e) { showToast('Failed to delete task', 'error'); }
+}
+
+function showPraise() {
+    const messages = ['🌟 Amazing work!', '🎉 You crushed it!', '🔥 On fire!', '💪 Keep it up!', '⭐ Superstar!'];
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    const el = document.createElement('div');
+    el.className = 'praise-popup';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2500);
+}
+
+
+
+// ════════════════════════════
+//  ADD SINGLE USER
+// ════════════════════════════
+function openAddUser(){
+  document.getElementById('addUserModal').style.display='flex';
+  ['au-name','au-email','au-password'].forEach(id=>document.getElementById(id).value='');
+  ['au-name-err','au-email-err','au-pass-err'].forEach(id=>document.getElementById(id).textContent='');
+  document.getElementById('au-role').value='student';
+}
+function closeAddUser(){
+  document.getElementById('addUserModal').style.display='none';
+}
+document.getElementById('addUserModal').addEventListener('click',function(e){
+  if(e.target===this) closeAddUser();
+});
+async function submitAddUser(){
+  const name     = document.getElementById('au-name').value.trim();
+  const email    = document.getElementById('au-email').value.trim();
+  const password = document.getElementById('au-password').value;
+  const role     = document.getElementById('au-role').value;
+  let valid = true;
+  ['au-name-err','au-email-err','au-pass-err'].forEach(id=>document.getElementById(id).textContent='');
+  if(!name||name.length<2){document.getElementById('au-name-err').textContent='Name is required.';valid=false}
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('au-email-err').textContent='Valid email required.';valid=false}
+  if(!password||password.length<8){document.getElementById('au-pass-err').textContent='Min. 8 characters.';valid=false}
+  if(!valid) return;
+  const btn=document.getElementById('au-submit');
+  btn.textContent='Creating...';btn.disabled=true;
+  try{
+    await apiFetch('/register',{
+      method:'POST',
+      body:JSON.stringify({full_name:name,email,password,role})
+    });
+    showToast(`✓ ${role} account created for ${name}!`,'success');
+    closeAddUser();
+    fetchAndRenderUsers(
+      document.getElementById('role-filter')?.value,
+      document.getElementById('user-search')?.value
+    );
+  }catch(err){
+    showToast(err.message||'Failed to create user','error');
+  }finally{
+    btn.textContent='Create Account';btn.disabled=false;
+  }
+}
+
+// ════════════════════════════
+//  BULK CSV IMPORT
+// ════════════════════════════
+function openBulkImport(){
+  document.getElementById('bulkModal').style.display='flex';
+  document.getElementById('fileName').textContent='No file selected';
+  document.getElementById('importResults').style.display='none';
+  document.getElementById('importBtn').disabled=true;
+  document.getElementById('importBtn').style.opacity='.5';
+  document.getElementById('csvFile').value='';
+  document.getElementById('dropzone').style.borderColor='var(--line2)';
+  document.getElementById('dropzone').style.background='transparent';
+}
+function closeBulkImport(){
+  document.getElementById('bulkModal').style.display='none';
+}
+document.getElementById('bulkModal').addEventListener('click',function(e){
+  if(e.target===this) closeBulkImport();
+});
+function onFileSelect(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  document.getElementById('fileName').textContent=file.name;
+  document.getElementById('importBtn').disabled=false;
+  document.getElementById('importBtn').style.opacity='1';
+  document.getElementById('importResults').style.display='none';
+  document.getElementById('dropzone').style.borderColor='var(--gold2)';
+  document.getElementById('dropzone').style.background='var(--goldl)';
+}
+async function submitBulkImport(){
+  const file=document.getElementById('csvFile').files[0];
+  if(!file){showToast('Please select a CSV file','error');return;}
+  const btn=document.getElementById('importBtn');
+  btn.textContent='Importing...';btn.disabled=true;
+  const formData=new FormData();
+  formData.append('file',file);
+  const token=localStorage.getItem('edunexus_token');
+  try{
+    const res=await fetch(`${API}/admin/bulk-import`,{
+      method:'POST',
+      headers:{'Authorization':`Bearer ${token}`},
+      body:formData
+    });
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.detail||'Import failed');
+    const r=document.getElementById('importResults');
+    r.style.display='block';
+    r.innerHTML=`
+      <div style="border:1px solid var(--line);border-radius:4px;overflow:hidden">
+        <div style="padding:14px 16px;background:rgba(45,122,79,.06);border-bottom:1px solid var(--line);display:flex;gap:24px;flex-wrap:wrap">
+          <span style="font-size:.85rem;color:var(--green);font-weight:600">✓ ${data.created} created</span>
+          <span style="font-size:.85rem;color:var(--muted)">⟳ ${data.skipped} skipped</span>
+          ${data.errors.length>0?`<span style="font-size:.85rem;color:var(--red)">✕ ${data.errors.length} errors</span>`:''}
+        </div>
+        <div style="padding:14px 16px">
+          <div style="font-size:.8rem;color:var(--muted)">
+            Default password: <strong style="color:var(--navy);font-family:var(--mono)">${data.default_password}</strong>
+          </div>
+          ${data.errors.length>0?`<div style="margin-top:10px">${data.errors.map(e=>`<div style="font-size:.75rem;color:var(--red);padding:2px 0">✕ ${e}</div>`).join('')}</div>`:''}
+          ${data.skipped_list.length>0?`<div style="margin-top:10px"><div style="font-size:.7rem;color:var(--faint);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;font-family:var(--mono)">Skipped (already exist)</div>${data.skipped_list.map(e=>`<div style="font-size:.75rem;color:var(--muted);padding:2px 0">${e}</div>`).join('')}</div>`:''}
+        </div>
+      </div>`;
+    showToast(`${data.created} users created!`,'success');
+    fetchAndRenderUsers();
+  }catch(err){
+    showToast(err.message||'Import failed','error');
+  }finally{
+    btn.textContent='Import Users';btn.disabled=false;
+  }
+}
+function downloadSample(){
+  const csv=`full_name,email,role\nAlice Johnson,alice.johnson@edunexus.edu,student\nBob Smith,bob.smith@edunexus.edu,student\nDr. Ravi Kumar,ravi.kumar@edunexus.edu,teacher\nEmma Davis,emma.davis@edunexus.edu,student`;
+  const blob=new Blob([csv],{type:'text/csv'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='edunexus_sample_import.csv';
+  a.click();URL.revokeObjectURL(url);
+}

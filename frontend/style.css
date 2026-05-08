@@ -800,3 +800,30 @@ body {
 
 /* Students table */
 .students-table-wrap { overflow-x: auto; }
+
+/* ── TODO LIST ── */
+.todo-input-row { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.todo-input { flex: 1; min-width: 180px; padding: 0.6rem 1rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text, #e8eaf0); font-size: 0.9rem; outline: none; }
+.todo-input:focus { border-color: #4f8cff; }
+.todo-deadline-input { padding: 0.6rem 0.8rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text, #e8eaf0); font-size: 0.85rem; outline: none; }
+.todo-add-btn { padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #4f8cff, #7c5cfc); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: opacity 0.2s; }
+.todo-add-btn:hover { opacity: 0.85; }
+.todo-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 0.5rem; transition: all 0.2s; }
+.todo-item:hover { border-color: rgba(255,255,255,0.15); }
+.todo-item.todo-done { opacity: 0.5; }
+.todo-item.todo-overdue { border-color: rgba(255,80,80,0.3); background: rgba(255,80,80,0.05); }
+.todo-check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.2); background: transparent; color: #4ade80; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+.todo-check:hover { border-color: #4ade80; background: rgba(74,222,128,0.1); }
+.todo-done .todo-check { background: rgba(74,222,128,0.2); border-color: #4ade80; }
+.todo-text { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; }
+.todo-title { font-size: 0.9rem; font-weight: 500; }
+.todo-done .todo-title { text-decoration: line-through; }
+.todo-desc { font-size: 0.8rem; color: var(--muted, #7a8499); }
+.todo-deadline { font-size: 0.75rem; color: var(--muted, #7a8499); }
+.overdue-text { color: #ff6b6b !important; }
+.todo-delete { background: transparent; border: none; color: rgba(255,255,255,0.2); cursor: pointer; font-size: 0.85rem; padding: 0.2rem 0.4rem; border-radius: 4px; transition: all 0.2s; }
+.todo-delete:hover { color: #ff6b6b; background: rgba(255,107,107,0.1); }
+.todo-empty { color: var(--muted, #7a8499); font-size: 0.9rem; text-align: center; padding: 1.5rem; }
+.todo-divider { font-size: 0.75rem; color: var(--muted, #7a8499); text-transform: uppercase; letter-spacing: 0.08em; margin: 1rem 0 0.5rem; }
+.praise-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); background: linear-gradient(135deg, #4f8cff, #7c5cfc); color: white; padding: 1.2rem 2.5rem; border-radius: 16px; font-size: 1.5rem; font-weight: 700; z-index: 9999; animation: praiseAnim 2.5s ease forwards; box-shadow: 0 20px 60px rgba(79,140,255,0.5); }
+@keyframes praiseAnim { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 80% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; } }

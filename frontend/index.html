@@ -1,439 +1,715 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <script src="theme.js"></script>
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>EduNexus — College Management System</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>EduNexus — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --white:#ffffff;--off:#faf8f5;--off2:#f3ede3;
+    --navy:#0a1628;--navy2:#112040;
+    --gold:#b8882a;--gold2:#d4a843;--gold3:#e8c878;--goldl:#fdf3d8;
+    --rust:#8b3a1e;--sage:#1e5c3a;
+    --body:#2a2418;--muted:#6b6050;--faint:#b0a090;
+    --line:#e0d5c5;--line2:#c8baa8;
+    --red:#b94040;--green:#2d7a4f;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Inter',system-ui,sans-serif;
+    --mono:'DM Mono',monospace;
+  }
+  html,body{height:100%;font-family:var(--sans);background:var(--off);color:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  /* PAGE SYSTEM */
+  .page{display:none!important}
+  .page.active{display:flex!important}
+  #auth-page.active{flex-direction:row;min-height:100vh}
+  #dashboard-page.active{flex-direction:row;min-height:100vh}
+
+  /* ── AUTH LEFT PANEL ── */
+  .auth-img{flex:1;position:relative;overflow:hidden;background:var(--navy);display:none}
+  @media(min-width:900px){.auth-img{display:block}}
+  .auth-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.8);transform:scale(1.04);transition:transform 8s ease}
+  .auth-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,22,40,.7) 0%,rgba(10,22,40,.2) 100%),linear-gradient(to top,rgba(10,22,40,.8) 0%,transparent 60%)}
+  .auth-img-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:48px}
+  .auth-img-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .ail-crest{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(212,168,67,.6);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--gold3);background:rgba(212,168,67,.08)}
+  .ail-name{display:flex;flex-direction:column;line-height:1}
+  .ail-name span:first-child{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--white)}
+  .ail-name span:last-child{font-size:.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold3);margin-top:2px}
+  .aiq-text{font-family:var(--serif);font-size:2.8rem;font-weight:300;font-style:italic;color:var(--white);line-height:1.2;letter-spacing:-.3px;margin-bottom:10px}
+  .aiq-text em{font-style:normal;font-weight:700;color:var(--gold3)}
+  .aiq-sub{font-family:var(--mono);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35)}
+  .auth-img-stats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.1);padding-top:28px;margin-top:28px}
+  .ais{flex:1;display:flex;flex-direction:column;gap:4px;border-right:1px solid rgba(255,255,255,.08);padding-right:20px}
+  .ais:last-child{border-right:none;padding-right:0}.ais+.ais{padding-left:20px}
+  .ais-n{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--white);line-height:1}
+  .ais-l{font-size:.63rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.8px}
+
+  /* ── AUTH RIGHT PANEL ── */
+  .auth-panel{width:100%;max-width:500px;background:var(--white);display:flex;flex-direction:column;justify-content:center;padding:60px 52px;position:relative;overflow-y:auto;flex-shrink:0}
+  @media(min-width:900px){.auth-panel{border-left:1px solid var(--line)}}
+  .auth-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold3))}
+  .ap-back{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);text-decoration:none;margin-bottom:36px;transition:color .2s}
+  .ap-back:hover{color:var(--gold)}.ap-back svg{width:13px;height:13px;transition:transform .2s}.ap-back:hover svg{transform:translateX(-3px)}
+  .ap-brand{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+  .ap-crest{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--gold);background:linear-gradient(135deg,var(--goldl),var(--white))}
+  .ap-wordmark{display:flex;flex-direction:column;line-height:1}
+  .ap-wordmark span:first-child{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--navy)}
+  .ap-wordmark span:last-child{font-size:.57rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  .ap-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .tab-btn{flex:1;padding:10px 0;border:none;background:transparent;font-family:var(--sans);font-size:.8rem;font-weight:500;color:var(--muted);letter-spacing:.3px;cursor:pointer;position:relative;transition:color .2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab-btn::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--navy);transform:scaleX(0);transition:transform .25s}
+  .tab-btn.active{color:var(--navy)}.tab-btn.active::after{transform:scaleX(1)}.tab-btn:hover:not(.active){color:var(--body)}
+  .tab-indicator{display:none}
+  .form-header{margin-bottom:24px}
+  .form-header h1{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--navy);line-height:1.1;margin-bottom:5px}
+  .form-header h1 em{font-style:italic;font-weight:600;color:var(--gold)}
+  .form-header p{font-size:.83rem;color:var(--muted)}
+  .auth-form{display:none}.auth-form.active{display:block}
+  .field-group{display:flex;flex-direction:column;gap:15px;margin-bottom:20px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .input-wrap{position:relative;display:flex;align-items:center}
+  .input-icon{position:absolute;left:13px;width:15px;height:15px;color:var(--faint);pointer-events:none;flex-shrink:0}
+  .input-wrap input,.input-wrap select{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.88rem;outline:none;transition:all .2s}
+  .input-wrap input:focus,.input-wrap select:focus{border-color:var(--gold2);background:var(--white);box-shadow:0 0 0 3px rgba(184,136,42,.08)}
+  .input-wrap input.error{border-color:var(--red)}
+  .toggle-pw{position:absolute;right:12px;background:none;border:none;cursor:pointer;color:var(--faint);padding:4px;display:flex;align-items:center;transition:color .2s}
+  .toggle-pw:hover{color:var(--navy)}.toggle-pw svg{width:15px;height:15px}
+  .field-error{font-size:.72rem;color:var(--red);min-height:15px;font-weight:500}
+  .role-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .role-option input{display:none}
+  .role-card{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 8px;border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:all .2s;text-align:center;font-size:.75rem;font-weight:500;color:var(--muted);background:var(--off)}
+  .role-card svg{width:18px;height:18px;color:var(--faint);transition:color .2s}
+  .role-option input:checked+.role-card{border-color:var(--gold2);color:var(--navy);background:var(--goldl)}
+  .role-option input:checked+.role-card svg{color:var(--gold)}
+  .role-card:hover{border-color:var(--line2);color:var(--body)}
+  .btn-primary{width:100%;padding:13px 24px;background:var(--navy);color:var(--white);border:none;border-radius:3px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:all .25s;box-shadow:0 4px 18px rgba(10,22,40,.2);display:flex;align-items:center;justify-content:center;gap:10px}
+  .btn-primary:hover{background:var(--navy2);box-shadow:0 8px 26px rgba(10,22,40,.3);transform:translateY(-1px)}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .btn-text{transition:opacity .15s}
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  .spinner.hidden{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ── DASHBOARD ── */
+  #dashboard-page{background:var(--off)}
+  .sidebar{width:244px;flex-shrink:0;background:var(--navy);display:flex;flex-direction:column;height:100vh;position:sticky;top:0;overflow-y:auto;transition:transform .3s;z-index:200}
+  .sidebar-header{display:flex;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+  .sb-crest{width:32px;height:32px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(212,168,67,.45);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--gold3);background:rgba(212,168,67,.06)}
+  .sb-wordmark{display:flex;flex-direction:column;line-height:1;flex:1;min-width:0}
+  .sb-wordmark span:first-child{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--white);white-space:nowrap}
+  .sb-wordmark span:last-child{font-size:.53rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold3);margin-top:2px}
+  .sidebar-close{display:none;background:none;border:none;cursor:pointer;color:rgba(255,255,255,.4);padding:4px}
+  .sidebar-close svg{width:15px;height:15px}
+  .sidebar-nav{flex:1;padding:12px 0;overflow-y:auto}
+  .nav-section{padding:0 0 6px}
+  .nav-label{display:block;padding:10px 18px 4px;font-family:var(--mono);font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22)}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;text-decoration:none;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.42);transition:all .2s;border-left:2px solid transparent}
+  .nav-item svg{width:15px;height:15px;flex-shrink:0}
+  .nav-item:hover{color:rgba(255,255,255,.82);background:rgba(255,255,255,.04);border-left-color:rgba(212,168,67,.25)}
+  .nav-item.active{color:var(--white);background:rgba(212,168,67,.08);border-left-color:var(--gold2)}
+  .nav-item.active svg{color:var(--gold3)}
+  .sidebar-footer{padding:14px 18px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.9rem;font-weight:700;color:var(--navy)}
+  .avatar.small{width:26px;height:26px;font-size:.8rem}
+  .user-mini-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .user-mini-name{font-size:.78rem;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .user-mini-role{font-size:.63rem;color:rgba(255,255,255,.3);text-transform:capitalize;font-family:var(--mono);letter-spacing:.4px}
+  .logout-btn{background:none;border:1px solid rgba(255,255,255,.1);border-radius:3px;padding:6px;cursor:pointer;color:rgba(255,255,255,.3);transition:all .2s;display:flex}
+  .logout-btn svg{width:14px;height:14px}
+  .logout-btn:hover{border-color:rgba(212,168,67,.35);color:var(--gold3);background:rgba(212,168,67,.06)}
+  .main-wrapper{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+  .topbar{height:60px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 26px;position:sticky;top:0;z-index:100;flex-shrink:0}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--body);padding:5px}
+  .menu-toggle svg{width:18px;height:18px}
+  .topbar-title{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--navy);flex:1;letter-spacing:-.2px}
+  .topbar-right{display:flex;align-items:center;gap:10px}
+  .notif-btn{position:relative;background:none;border:1px solid var(--line);border-radius:3px;padding:7px;cursor:pointer;color:var(--muted);transition:all .2s;display:flex}
+  .notif-btn svg{width:15px;height:15px}.notif-btn:hover{border-color:var(--line2);color:var(--navy)}
+  .notif-dot{position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--gold);border:1.5px solid var(--white)}
+  .profile-chip{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:3px;cursor:pointer;transition:all .2s;background:var(--off)}
+  .profile-chip:hover{border-color:var(--line2);background:var(--off2)}
+  .profile-chip span{font-size:.78rem;font-weight:500;color:var(--body)}
+  .profile-chip svg{width:12px;height:12px;color:var(--faint)}
+  .content{flex:1;padding:28px 24px;overflow-y:auto;background:var(--off)}
+  .view{display:none}.view.active{display:block}
+  .view-hero{margin-bottom:24px}
+  .view-hero h2{font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--navy);line-height:1.2;margin-bottom:3px}
+  .view-hero h2 em{font-style:italic;font-weight:600;color:var(--gold)}
+  .view-greeting{font-size:1.55rem!important}
+  .view-sub,.view-hero p{font-size:.83rem;color:var(--muted)}
+  .glass-card{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:22px;box-shadow:0 1px 8px rgba(14,12,9,.04);position:relative;overflow:hidden}
+  .glass-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold3));opacity:0;transition:opacity .3s}
+  .glass-card:hover::before{opacity:1}
+  .card-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:14px}
+  .full-width{grid-column:1/-1}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:16px}
+  .stat-card{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:18px;display:flex;gap:12px;align-items:flex-start;transition:all .2s;animation:fadeup .5s calc(var(--delay,0s)) both;position:relative;overflow:hidden}
+  .stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold3));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .stat-card:hover{border-color:var(--line2);box-shadow:0 4px 14px rgba(14,12,9,.06)}.stat-card:hover::after{transform:scaleX(1)}
+  .stat-icon{width:38px;height:38px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .stat-icon svg{width:17px;height:17px}
+  .stat-value{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--navy);line-height:1}
+  .stat-label{font-size:.68rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+  .stat-change{font-size:.7rem;color:var(--muted);margin-top:7px}.stat-change.up{color:var(--green)}
+  @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .info-list{display:flex;flex-direction:column}
+  .info-row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+  .info-row:last-child{border-bottom:none}
+  .info-label{font-family:var(--mono);font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--faint)}
+  .info-value{font-size:.83rem;font-weight:500;color:var(--body);text-align:right}
+  .activity-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .activity-item{display:flex;align-items:flex-start;gap:11px}
+  .activity-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+  .activity-info{display:flex;flex-direction:column;gap:2px}
+  .activity-text{font-size:.82rem;color:var(--body)}.activity-time{font-family:var(--mono);font-size:.6rem;color:var(--faint);letter-spacing:.5px}
+  .attendance-grid{display:grid;grid-template-columns:260px 1fr;gap:10px;margin-bottom:10px}
+  .attendance-summary{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .donut-wrap{position:relative;width:120px;height:120px}
+  .donut{width:120px;height:120px;transform:rotate(-90deg)}
+  .donut-bg{fill:none;stroke:var(--line);stroke-width:11}
+  .donut-fill{fill:none;stroke:var(--gold2);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .8s}
+  .donut-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .donut-pct{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1}
+  .donut-label span:last-child{font-size:.62rem;color:var(--faint);text-transform:uppercase;letter-spacing:.8px}
+  .legend{display:flex;flex-direction:column;gap:7px;width:100%}
+  .legend-item{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted)}
+  .legend-item strong{margin-left:auto;color:var(--body);font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.dot.accent{background:var(--gold2)}.dot.red{background:var(--red)}
+  .subject-list{display:flex;flex-direction:column;gap:13px}
+  .subject-row{display:flex;flex-direction:column;gap:5px}
+  .subject-info{display:flex;justify-content:space-between;align-items:center}
+  .subject-name{font-size:.82rem;font-weight:500;color:var(--body)}
+  .subject-pct{font-family:var(--serif);font-size:.92rem;font-weight:700}
+  .progress-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold3));border-radius:2px;transition:width .6s}
+  .progress-fill.warn{background:linear-gradient(90deg,var(--red),#e87c7c)}
+  .attendance-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:7px}
+  .cal-header{font-family:var(--mono);font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--faint);text-align:center;padding:5px 0}
+  .cal-day{aspect-ratio:1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.73rem;font-weight:500;color:var(--muted);background:var(--off);border:1px solid transparent;transition:all .15s}
+  .cal-day.present{background:rgba(45,122,79,.08);color:var(--green);border-color:rgba(45,122,79,.2);font-weight:600}
+  .cal-day.absent{background:rgba(185,64,64,.07);color:var(--red);border-color:rgba(185,64,64,.18);font-weight:600}
+  .cal-day.empty{background:transparent;border:none}
+  .grades-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .gpa-badge{font-family:var(--mono);font-size:.72rem;letter-spacing:.5px;padding:5px 12px;border:1px solid var(--line2);border-radius:3px;color:var(--muted);background:var(--off)}
+  .gpa-badge strong{color:var(--navy);font-family:var(--serif);font-size:.95rem}
+  .grades-table-wrap{overflow-x:auto}
+  .grades-table{width:100%;border-collapse:collapse;font-size:.8rem}
+  .grades-table th{font-family:var(--mono);font-size:.58rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);padding:7px 11px;text-align:left;border-bottom:1px solid var(--line);font-weight:400}
+  .grades-table td{padding:10px 11px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:middle}
+  .grades-table tbody tr:last-child td{border-bottom:none}.grades-table tbody tr:hover td{background:var(--off)}
+  .grade-pill{display:inline-flex;align-items:center;justify-content:center;width:28px;height:20px;border-radius:3px;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.3px}
+  .grade-pill.A{background:rgba(45,122,79,.1);color:var(--green);border:1px solid rgba(45,122,79,.2)}
+  .grade-pill.B{background:rgba(10,22,40,.07);color:var(--navy);border:1px solid rgba(10,22,40,.15)}
+  .grade-pill.C{background:rgba(184,136,42,.1);color:var(--gold);border:1px solid rgba(184,136,42,.2)}
+  .grade-pill.F{background:rgba(185,64,64,.08);color:var(--red);border:1px solid rgba(185,64,64,.18)}
+  .status-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:3px;font-size:.66rem;font-weight:600;letter-spacing:.3px;text-transform:capitalize}
+  .status-pill.pass,.status-pill.active{background:rgba(45,122,79,.08);color:var(--green);border:1px solid rgba(45,122,79,.2)}
+  .status-pill.fail,.status-pill.inactive{background:rgba(185,64,64,.07);color:var(--red);border:1px solid rgba(185,64,64,.18)}
+  .grades-chart-row{margin-top:10px}
+  .bar-chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding:8px 0}
+  .bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+  .bar-val{font-family:var(--serif);font-size:.82rem;font-weight:700;color:var(--navy)}
+  .bar{width:100%;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--gold),var(--gold3));transition:height .5s}
+  .bar-lbl{font-family:var(--mono);font-size:.55rem;letter-spacing:.5px;color:var(--faint);text-align:center}
+  .schedule-days{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .day-chip{padding:6px 15px;border:1px solid var(--line);border-radius:3px;background:var(--off);cursor:pointer;font-size:.76rem;font-weight:500;color:var(--muted);transition:all .2s;font-family:var(--sans)}
+  .day-chip.active{background:var(--navy);color:var(--white);border-color:var(--navy)}.day-chip:hover:not(.active){border-color:var(--line2);color:var(--body)}
+  .schedule-grid{display:flex;flex-direction:column;gap:7px}
+  .schedule-item{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--line);border-radius:4px;background:var(--off);transition:all .2s}
+  .schedule-item:hover{border-color:var(--line2);background:var(--white)}
+  .schedule-color{width:3px;height:36px;border-radius:2px;flex-shrink:0}
+  .schedule-subject{font-size:.86rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+  .schedule-room{font-family:var(--mono);font-size:.62rem;color:var(--faint);letter-spacing:.5px}
+  .schedule-time{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap}
+  .todo-input-row{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+  .todo-input{flex:1;min-width:160px;padding:9px 13px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.84rem;outline:none;transition:all .2s}
+  .todo-input:focus{border-color:var(--gold2);background:var(--white);box-shadow:0 0 0 3px rgba(184,136,42,.08)}
+  .todo-deadline-input{padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--muted);font-family:var(--mono);font-size:.72rem;outline:none;transition:all .2s}
+  .todo-deadline-input:focus{border-color:var(--gold2);background:var(--white)}
+  .todo-add-btn{padding:9px 18px;background:var(--navy);color:var(--white);border:none;border-radius:3px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;letter-spacing:.3px}
+  .todo-add-btn:hover{background:var(--navy2)}
+  .todo-items{display:flex;flex-direction:column;gap:5px}
+  .todo-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid var(--line);border-radius:3px;background:var(--white);transition:all .2s}
+  .todo-item:hover{border-color:var(--line2)}.todo-item.todo-done{opacity:.5;background:var(--off)}
+  .todo-item.todo-overdue{border-color:rgba(185,64,64,.22);background:rgba(185,64,64,.02)}
+  .todo-check{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;border:1.5px solid var(--line2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:var(--gold);transition:all .2s}
+  .todo-done .todo-check{background:linear-gradient(135deg,var(--gold),var(--gold3));border-color:var(--gold2);color:var(--navy)}
+  .todo-text{flex:1;display:flex;flex-direction:column;gap:2px}
+  .todo-title{font-size:.85rem;font-weight:500;color:var(--body)}.todo-done .todo-title{text-decoration:line-through;color:var(--faint)}
+  .todo-desc{font-size:.73rem;color:var(--muted)}
+  .todo-deadline{font-family:var(--mono);font-size:.62rem;color:var(--faint);letter-spacing:.3px;margin-top:2px}.todo-deadline.overdue-text{color:var(--red)}
+  .todo-delete{background:none;border:none;cursor:pointer;color:var(--faint);font-size:.78rem;padding:2px 4px;transition:color .2s;flex-shrink:0}.todo-delete:hover{color:var(--red)}
+  .todo-divider{font-family:var(--mono);font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);padding:7px 0 3px}
+  .todo-empty{font-size:.83rem;color:var(--muted);text-align:center;padding:20px 0}
+  .table-toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .search-input{flex:1;min-width:160px;padding:8px 13px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.82rem;outline:none;transition:all .2s}
+  .search-input:focus{border-color:var(--gold2);background:var(--white);box-shadow:0 0 0 3px rgba(184,136,42,.08)}
+  .filter-select{padding:8px 13px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.82rem;outline:none;transition:all .2s;cursor:pointer}
+  .filter-select:focus{border-color:var(--gold2)}
+  .grade-form{display:flex;flex-direction:column;gap:12px}
+  .grade-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grade-form-row.three{grid-template-columns:1fr 1fr 1fr}
+  .grade-preview{padding:11px 14px;background:var(--goldl);border:1px solid rgba(184,136,42,.22);border-radius:3px;font-size:.83rem;color:var(--body)}
+  .grade-preview strong{color:var(--navy);font-family:var(--serif);font-size:1.05rem}
+  .btn-primary.narrow{width:auto;align-self:flex-start;padding:10px 24px}
+  .toast-container{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:7px}
+  .toast{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:3px;background:var(--navy);color:var(--white);font-size:.8rem;font-weight:500;box-shadow:0 6px 24px rgba(10,22,40,.22);border:1px solid rgba(255,255,255,.07);animation:slideup .3s ease}
+  .toast.success{background:var(--green)}.toast.error{background:var(--red)}.toast-icon{font-size:.85rem}
+  @keyframes slideup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .praise-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--navy);color:var(--white);font-family:var(--serif);font-size:2rem;font-style:italic;font-weight:700;padding:24px 40px;border-radius:5px;z-index:9999;box-shadow:0 20px 60px rgba(10,22,40,.4);border:1px solid rgba(212,168,67,.3);animation:praisepop .4s cubic-bezier(.16,1,.3,1) forwards,praisefade .3s 2s forwards}
+  @keyframes praisepop{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+  @keyframes praisefade{to{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+  .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,.5);z-index:190;backdrop-filter:blur(2px)}
+  @media(max-width:900px){
+    .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%)}
+    .sidebar.open{transform:translateX(0)}.sidebar-close{display:flex!important}.menu-toggle{display:flex}
+    .sidebar-overlay.active{display:block}.content{padding:18px 14px}.topbar{padding:0 14px}
+    .overview-grid,.attendance-grid{grid-template-columns:1fr}.grade-form-row,.grade-form-row.three{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr 1fr}.auth-panel{padding:36px 24px;max-width:100%}
+  }
+  @media(max-width:480px){.stats-grid{grid-template-columns:1fr}.role-selector{grid-template-columns:1fr}.auth-panel{padding:28px 18px}}
+  
+  /* ── DARK MODE VARIABLES ── */
+[data-theme="dark"]{
+  --white:#141210;
+  --off:#1a1815;
+  --off2:#211e1a;
+  --off3:#282420;
+  --body:#e8e0d4;
+  --muted:#8a7e70;
+  --faint:#4a4238;
+  --line:#2e2820;
+  --line2:#3a3228;
+  --navy:#c8a86a;
+  --navy2:#d4b87a;
+  --gold:#c8a048;
+  --gold2:#d4b050;
+  --gold3:#dcc070;
+  --goldl:#2a2010;
+  --sage:#3aaa6a;
+  --red:#e06060;
+  --green:#3aaa6a;
+}
+
+/* Dark mode nav/sidebar/topbar */
+[data-theme="dark"] nav.up{
+  background:rgba(20,18,16,0.95);
+  border-color:var(--line);
+}
+[data-theme="dark"] .auth-img-overlay{
+  background:linear-gradient(to right,rgba(10,8,6,.8) 0%,rgba(10,8,6,.3) 100%),
+             linear-gradient(to top,rgba(10,8,6,.9) 0%,transparent 60%);
+}
+[data-theme="dark"] .sidebar{background:#0e0c0a}
+[data-theme="dark"] .topbar{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .glass-card{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .stat-card{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .grades-table tbody tr:hover td{background:var(--off)}
+[data-theme="dark"] .input-wrap input,
+[data-theme="dark"] .input-wrap select,
+[data-theme="dark"] .fl input,
+[data-theme="dark"] .fl select,
+[data-theme="dark"] .fl textarea{background:var(--off2);border-color:var(--line2);color:var(--body)}
+[data-theme="dark"] .role-card{background:var(--off2);border-color:var(--line2)}
+[data-theme="dark"] .auth-panel{background:var(--white)}
+[data-theme="dark"] .schedule-item{background:var(--off);border-color:var(--line)}
+[data-theme="dark"] .todo-item{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] .todo-item.todo-done{background:var(--off)}
+[data-theme="dark"] .day-chip{background:var(--off2);border-color:var(--line2);color:var(--muted)}
+[data-theme="dark"] .cal-day{background:var(--off2)}
+[data-theme="dark"] .profile-chip{background:var(--off)}
+[data-theme="dark"] .search-input,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .todo-input,
+[data-theme="dark"] .todo-deadline-input{background:var(--off2);border-color:var(--line2);color:var(--body)}
+[data-theme="dark"] .gpa-badge{background:var(--off2);border-color:var(--line2)}
+[data-theme="dark"] .ptab{color:var(--muted)}
+[data-theme="dark"] .pcard{background:var(--white)}
+[data-theme="dark"] .pcard:hover{background:#0e0c0a}
+[data-theme="dark"] .pgrid{background:var(--line)}
+[data-theme="dark"] .atag{background:var(--off2);border-color:var(--line2)}
+[data-theme="dark"] .evcard:hover{background:rgba(255,255,255,.03)}
+[data-theme="dark"] footer{background:#0e0c0a}
+[data-theme="dark"] #mnav{background:var(--white);border-color:var(--line)}
+[data-theme="dark"] #mnav a{border-color:var(--line)}
+
+/* Theme toggle button */
+.theme-toggle{
+  background:none;border:1px solid var(--line2);border-radius:3px;
+  padding:7px 10px;cursor:pointer;font-size:.9rem;
+  transition:all .2s;line-height:1;
+}
+.theme-toggle:hover{border-color:var(--gold2);background:var(--goldl)}
+  </style>
 </head>
 <body>
 
-  <!-- ══════════════════ AUTH PAGE ══════════════════ -->
-  <div id="auth-page" class="page active">
-    <div class="auth-bg">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-      <div class="grid-overlay"></div>
-    </div>
-
-    <div class="auth-container">
-      <div class="auth-brand">
-        <div class="brand-icon">
-          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="currentColor" stroke-width="2"/><path d="M20 4V36M4 12L36 12M4 28L36 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+<!-- AUTH PAGE -->
+<div id="auth-page" class="page active">
+  <div class="auth-img">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200&q=85" alt="Campus" id="authImg"/>
+    <div class="auth-img-overlay"></div>
+    <div class="auth-img-content">
+      <a href="landing.html" class="auth-img-logo">
+        <div class="ail-crest">E</div>
+        <div class="ail-name"><span>EduNexus</span><span>University</span></div>
+      </a>
+      <div>
+        <div class="aiq-text">Where Minds<br/><em>Flourish,</em><br/>Leaders Rise.</div>
+        <div class="aiq-sub">Excellence Since 1995 · Hyderabad, India</div>
+        <div class="auth-img-stats">
+          <div class="ais"><div class="ais-n">50+</div><div class="ais-l">Programmes</div></div>
+          <div class="ais"><div class="ais-n">12K+</div><div class="ais-l">Students</div></div>
+          <div class="ais"><div class="ais-n">95%</div><div class="ais-l">Placement</div></div>
         </div>
-        <span class="brand-name">EduNexus</span>
-      </div>
-
-      <div class="auth-card glass">
-        <div class="tab-switcher">
-          <button class="tab-btn active" data-tab="login">Sign In</button>
-          <button class="tab-btn" data-tab="register">Register</button>
-          <div class="tab-indicator"></div>
-        </div>
-
-        <!-- LOGIN FORM -->
-        <form id="login-form" class="auth-form active" novalidate>
-          <div class="form-header">
-            <h1>Welcome back</h1>
-            <p>Sign in to your account to continue</p>
-          </div>
-          <div class="field-group">
-            <div class="field">
-              <label for="login-email">Email Address</label>
-              <div class="input-wrap">
-                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
-                <input type="email" id="login-email" placeholder="you@university.edu" autocomplete="email"/>
-              </div>
-              <span class="field-error"></span>
-            </div>
-            <div class="field">
-              <label for="login-password">Password</label>
-              <div class="input-wrap">
-                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
-                <button type="button" class="toggle-pw" tabindex="-1">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-              <span class="field-error"></span>
-            </div>
-          </div>
-          <button type="submit" class="btn-primary">
-            <span class="btn-text">Sign In</span>
-            <div class="spinner hidden"></div>
-          </button>
-        </form>
-
-        <!-- REGISTER FORM -->
-        <form id="register-form" class="auth-form" novalidate>
-          <div class="form-header">
-            <h1>Create account</h1>
-            <p>Join EduNexus to get started</p>
-          </div>
-          <div class="field-group">
-            <div class="field">
-              <label for="reg-name">Full Name</label>
-              <div class="input-wrap">
-                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.38 8.38 0 0113 0"/></svg>
-                <input type="text" id="reg-name" placeholder="Jane Doe" autocomplete="name"/>
-              </div>
-              <span class="field-error"></span>
-            </div>
-            <div class="field">
-              <label for="reg-email">Email Address</label>
-              <div class="input-wrap">
-                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
-                <input type="email" id="reg-email" placeholder="you@university.edu" autocomplete="email"/>
-              </div>
-              <span class="field-error"></span>
-            </div>
-            <div class="field">
-              <label for="reg-password">Password</label>
-              <div class="input-wrap">
-                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                <input type="password" id="reg-password" placeholder="Min. 8 characters" autocomplete="new-password"/>
-                <button type="button" class="toggle-pw" tabindex="-1">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-              <span class="field-error"></span>
-            </div>
-            <div class="field">
-              <label>Role</label>
-              <div class="role-selector">
-                <label class="role-option">
-                  <input type="radio" name="role" value="student" checked/>
-                  <span class="role-card">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3L2 8l10 5 10-5-10-5zM2 16l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    Student
-                  </span>
-                </label>
-                <label class="role-option">
-                  <input type="radio" name="role" value="teacher"/>
-                  <span class="role-card">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
-                    Teacher
-                  </span>
-                </label>
-                <label class="role-option">
-                  <input type="radio" name="role" value="admin"/>
-                  <span class="role-card">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
-                    Admin
-                  </span>
-                </label>
-              </div>
-            </div>
-          </div>
-          <button type="submit" class="btn-primary">
-            <span class="btn-text">Create Account</span>
-            <div class="spinner hidden"></div>
-          </button>
-        </form>
       </div>
     </div>
   </div>
-
-  <!-- ══════════════════ DASHBOARD PAGE ══════════════════ -->
-  <div id="dashboard-page" class="page">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div class="brand-icon small">
-          <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 12V28L20 36L4 28V12L20 4Z" stroke="currentColor" stroke-width="2"/><path d="M20 4V36M4 12L36 12M4 28L36 28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
-        </div>
-        <span class="brand-name">EduNexus</span>
-        <button class="sidebar-close" id="sidebar-close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <nav class="sidebar-nav">
-        <div class="nav-section" data-role="student teacher admin">
-          <span class="nav-label">Overview</span>
-          <a href="#" class="nav-item active" data-view="overview">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            Dashboard
-          </a>
-        </div>
-
-        <div class="nav-section student-nav">
-          <span class="nav-label">My Academics</span>
-          <a href="#" class="nav-item" data-view="attendance">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
-            Attendance
-          </a>
-          <a href="#" class="nav-item" data-view="grades">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-            Grades
-          </a>
-          <a href="#" class="nav-item" data-view="schedule">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            Schedule
-          </a>
-        </div>
-
-        <div class="nav-section teacher-nav">
-          <span class="nav-label">My Classes</span>
-          <a href="#" class="nav-item" data-view="classlist">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-            Class List
-          </a>
-          <a href="#" class="nav-item" data-view="gradeinput">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            Grade Input
-          </a>
-        </div>
-
-        <div class="nav-section admin-nav">
-          <span class="nav-label">Management</span>
-          <a href="#" class="nav-item" data-view="users">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-            Users
-          </a>
-          <a href="#" class="nav-item" data-view="reports">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-            Reports
-          </a>
-        </div>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="user-mini">
-          <div class="avatar" id="sidebar-avatar">J</div>
-          <div class="user-mini-info">
-            <span class="user-mini-name" id="sidebar-name">Jane Doe</span>
-            <span class="user-mini-role" id="sidebar-role">Student</span>
-          </div>
-        </div>
-        <button class="logout-btn" id="logout-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <div class="main-wrapper">
-      <!-- Top Navbar -->
-      <header class="topbar">
-        <button class="menu-toggle" id="menu-toggle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-        </button>
-        <div class="topbar-title" id="page-title">Dashboard</div>
-        <div class="topbar-right">
-          <button class="notif-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip" id="profile-chip">
-            <div class="avatar small" id="top-avatar">J</div>
-            <span id="top-name">Jane Doe</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-          </div>
-        </div>
-      </header>
-
-      <!-- Views -->
-      <main class="content" id="main-content">
-
-        <!-- OVERVIEW VIEW -->
-        <div class="view active" id="view-overview">
-          <div class="view-hero">
-            <h2 class="view-greeting" id="greeting-text">Good morning, Jane 👋</h2>
-            <p class="view-sub">Here's what's happening today.</p>
-          </div>
-          <div class="stats-grid" id="stats-grid">
-            <!-- Filled by JS -->
-          </div>
-          <div class="overview-grid">
-            <div class="glass-card" id="quick-info-card">
-              <!-- Filled by JS -->
-            </div>
-            <div class="glass-card">
-              <h3 class="card-title">Recent Activity</h3>
-              <ul class="activity-list" id="activity-list"></ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- STUDENT: ATTENDANCE VIEW -->
-        <div class="view" id="view-attendance">
-          <div class="view-hero"><h2>Attendance</h2><p>Track your presence across all subjects.</p></div>
-          <div class="attendance-grid">
-            <div class="glass-card attendance-summary">
-              <h3 class="card-title">Attendance Summary</h3>
-              <div class="donut-wrap">
-                <svg class="donut" viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="50" class="donut-bg"/>
-                  <circle cx="60" cy="60" r="50" class="donut-fill" id="donut-circle" stroke-dasharray="251.2" stroke-dashoffset="37.68"/>
-                </svg>
-                <div class="donut-label">
-                  <span class="donut-pct" id="donut-pct">85%</span>
-                  <span>Present</span>
-                </div>
-              </div>
-              <div class="legend">
-                <div class="legend-item"><span class="dot accent"></span> Present <strong>85%</strong></div>
-                <div class="legend-item"><span class="dot red"></span> Absent <strong>15%</strong></div>
-              </div>
-            </div>
-            <div class="glass-card">
-              <h3 class="card-title">Subject-wise Attendance</h3>
-              <div class="subject-list" id="subject-attendance"></div>
-            </div>
-          </div>
-          <div class="glass-card full-width">
-            <h3 class="card-title">Monthly Calendar</h3>
-            <div class="attendance-calendar" id="attendance-calendar"></div>
-          </div>
-        </div>
-
-        <!-- STUDENT: GRADES VIEW -->
-        <div class="view" id="view-grades">
-          <div class="view-hero"><h2>Grades</h2><p>Your academic performance overview.</p></div>
-          <div class="glass-card">
-            <div class="grades-header">
-              <h3 class="card-title">Semester Report Card</h3>
-              <span class="gpa-badge">GPA: <strong>3.7</strong></span>
-            </div>
-            <div class="grades-table-wrap">
-              <table class="grades-table" id="grades-table">
-                <thead><tr><th>Subject</th><th>Assignment</th><th>Midterm</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead>
-                <tbody id="grades-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="grades-chart-row">
-            <div class="glass-card">
-              <h3 class="card-title">Performance Trend</h3>
-              <div class="bar-chart" id="perf-chart"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STUDENT: SCHEDULE VIEW -->
-        <div class="view" id="view-schedule">
-          <div class="view-hero"><h2>Schedule</h2><p>Your weekly timetable at a glance.</p></div>
-          <div class="glass-card">
-            <div class="schedule-days" id="schedule-days"></div>
-            <div class="schedule-grid" id="schedule-grid"></div>
-          </div>
-        </div>
-
-        <!-- TEACHER: CLASS LIST VIEW -->
-        <div class="view" id="view-classlist">
-          <div class="view-hero"><h2>Class List</h2><p>Manage your students and attendance.</p></div>
-          <div class="glass-card">
-            <div class="table-toolbar">
-              <input type="search" class="search-input" id="student-search" placeholder="Search student..."/>
-              <select class="filter-select" id="class-filter">
-                <option value="">All Classes</option>
-                <option>CS101</option><option>CS201</option><option>MATH101</option>
-              </select>
-            </div>
-            <div class="students-table-wrap">
-              <table class="grades-table" id="students-table">
-                <thead><tr><th>#</th><th>Student</th><th>Class</th><th>Attendance</th><th>Grade</th><th>Status</th></tr></thead>
-                <tbody id="students-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- TEACHER: GRADE INPUT VIEW -->
-        <div class="view" id="view-gradeinput">
-          <div class="view-hero"><h2>Grade Input</h2><p>Enter and manage student grades.</p></div>
-          <div class="glass-card">
-            <h3 class="card-title">Submit Grades</h3>
-            <form id="grade-submit-form" class="grade-form" novalidate>
-              <div class="grade-form-row">
-                <div class="field">
-                  <label>Student</label>
-                  <div class="input-wrap">
-                    <select id="grade-student">
-                      <option value="">Select student</option>
-                      <option>Alice Johnson</option><option>Bob Smith</option><option>Carol White</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="field">
-                  <label>Subject</label>
-                  <div class="input-wrap">
-                    <select id="grade-subject">
-                      <option>CS101 — Intro to Computing</option>
-                      <option>MATH101 — Calculus I</option>
-                      <option>CS201 — Data Structures</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div class="grade-form-row three">
-                <div class="field">
-                  <label>Assignment</label>
-                  <div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-assign"/></div>
-                </div>
-                <div class="field">
-                  <label>Midterm</label>
-                  <div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-mid"/></div>
-                </div>
-                <div class="field">
-                  <label>Final Exam</label>
-                  <div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-final"/></div>
-                </div>
-              </div>
-              <div class="grade-preview" id="grade-preview" style="display:none">
-                Calculated Grade: <strong id="calc-grade">—</strong>
-              </div>
-              <button type="submit" class="btn-primary narrow">
-                <span class="btn-text">Submit Grades</span>
-                <div class="spinner hidden"></div>
-              </button>
-            </form>
-          </div>
-          <div class="glass-card">
-            <h3 class="card-title">Recently Submitted</h3>
-            <table class="grades-table"><thead><tr><th>Student</th><th>Subject</th><th>Grade</th><th>Date</th></tr></thead>
-            <tbody id="recent-grades-tbody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- ADMIN: USERS VIEW -->
-        <div class="view" id="view-users">
-          <div class="view-hero"><h2>User Management</h2><p>Manage all registered users.</p></div>
-          <div class="glass-card">
-            <div class="table-toolbar">
-              <input type="search" class="search-input" id="user-search" placeholder="Search user..."/>
-              <select class="filter-select" id="role-filter">
-                <option value="">All Roles</option>
-                <option>student</option><option>teacher</option><option>admin</option>
-              </select>
-            </div>
-            <table class="grades-table"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th></tr></thead>
-            <tbody id="users-tbody"></tbody></table>
-          </div>
-        </div>
-
-        <!-- ADMIN: REPORTS VIEW -->
-        <div class="view" id="view-reports">
-          <div class="view-hero"><h2>Reports</h2><p>Institution-wide analytics and insights.</p></div>
-          <div class="stats-grid" id="admin-stats"></div>
-          <div class="overview-grid">
-            <div class="glass-card"><h3 class="card-title">Department Performance</h3><div class="bar-chart" id="dept-chart"></div></div>
-            <div class="glass-card"><h3 class="card-title">Enrollment Breakdown</h3><div class="pie-chart-wrap" id="enroll-chart"></div></div>
-          </div>
-        </div>
-
-      </main>
+  <div class="auth-panel">
+    <a href="landing.html" class="ap-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to EduNexus
+    </a>
+    <div class="ap-brand">
+      <div class="ap-crest">E</div>
+      <div class="ap-wordmark"><span>EduNexus</span><span>Portal</span></div>
     </div>
-    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="ap-tabs">
+      <button class="tab-btn active" data-tab="login">Sign In</button>
+      <button class="tab-btn" data-tab="register">Register</button>
+      <div class="tab-indicator"></div>
+    </div>
+    <!-- LOGIN -->
+    <form id="login-form" class="auth-form active" novalidate>
+      <div class="form-header">
+        <h1>Welcome <em>back</em></h1>
+        <p>Sign in to your account to continue</p>
+      </div>
+      <div class="field-group">
+        <div class="field">
+          <label for="login-email">Email Address</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+            <input type="email" id="login-email" placeholder="you@university.edu" autocomplete="email"/>
+          </div>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+            <button type="button" class="toggle-pw" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <span class="field-error"></span>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary"><span class="btn-text">Sign In</span><div class="spinner hidden"></div></button>
+    </form>
+    <!-- REGISTER -->
+    <form id="register-form" class="auth-form" novalidate>
+      <div class="form-header">
+        <h1>Create <em>Account</em></h1>
+        <p>Join EduNexus to get started</p>
+      </div>
+      <div class="field-group">
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.38 8.38 0 0113 0"/></svg>
+            <input type="text" id="reg-name" placeholder="Jane Doe" autocomplete="name"/>
+          </div>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="reg-email">Email Address</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
+            <input type="email" id="reg-email" placeholder="you@university.edu" autocomplete="email"/>
+          </div>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="reg-password">Password</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" id="reg-password" placeholder="Min. 8 characters" autocomplete="new-password"/>
+            <button type="button" class="toggle-pw" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label>Role</label>
+          <div class="role-selector">
+            <label class="role-option"><input type="radio" name="role" value="student" checked/><span class="role-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3L2 8l10 5 10-5-10-5zM2 16l10 5 10-5M2 12l10 5 10-5"/></svg>Student</span></label>
+            <label class="role-option"><input type="radio" name="role" value="teacher"/><span class="role-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>Teacher</span></label>
+            <label class="role-option"><input type="radio" name="role" value="admin"/><span class="role-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>Admin</span></label>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary"><span class="btn-text">Create Account</span><div class="spinner hidden"></div></button>
+    </form>
   </div>
+</div>
 
-  <!-- Toast Notifications -->
-  <div class="toast-container" id="toast-container"></div>
+<!-- DASHBOARD PAGE -->
+<div id="dashboard-page" class="page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sb-crest">E</div>
+      <div class="sb-wordmark"><span>EduNexus</span><span>University</span></div>
+      <button class="sidebar-close" id="sidebar-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <span class="nav-label">Overview</span>
+        <a href="#" class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+        </a>
+      </div>
+      <div class="nav-section student-nav">
+        <span class="nav-label">My Academics</span>
+        <a href="#" class="nav-item" data-view="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Attendance</a>
+        <a href="#" class="nav-item" data-view="grades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Grades</a>
+        <a href="#" class="nav-item" data-view="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Schedule</a>
+        <a href="#" class="nav-item" data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>To-Do List</a>
+      </div>
+      <div class="nav-section teacher-nav">
+        <span class="nav-label">My Classes</span>
+        <a href="#" class="nav-item" data-view="classlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Class List</a>
+        <a href="#" class="nav-item" data-view="gradeinput"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Grade Input</a>
+        <a href="#" class="nav-item" data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>To-Do List</a>
+      </div>
+      <div class="nav-section admin-nav">
+        <span class="nav-label">Management</span>
+        <a href="#" class="nav-item" data-view="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Users</a>
+        <a href="#" class="nav-item" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Reports</a>
+        <a href="#" class="nav-item" data-view="todos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>To-Do List</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar" id="sidebar-avatar">J</div>
+      <div class="user-mini-info">
+        <span class="user-mini-name" id="sidebar-name">Jane Doe</span>
+        <span class="user-mini-role" id="sidebar-role">Student</span>
+      </div>
+      <button class="logout-btn" id="logout-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+        <button class="notif-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg><span class="notif-dot"></span></button>
+        <div class="profile-chip" id="profile-chip">
+          <div class="avatar small" id="top-avatar">J</div>
+          <span id="top-name">Jane Doe</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="main-content">
 
-  <script src="script.js"></script>
+      <!-- OVERVIEW -->
+      <div class="view active" id="view-overview">
+        <div class="view-hero"><h2 class="view-greeting" id="greeting-text">Good morning, Jane 👋</h2><p class="view-sub">Here's what's happening today.</p></div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="overview-grid">
+          <div class="glass-card" id="quick-info-card"></div>
+          <div class="glass-card"><h3 class="card-title">Recent Activity</h3><ul class="activity-list" id="activity-list"></ul></div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE -->
+      <div class="view" id="view-attendance">
+        <div class="view-hero"><h2>Attendance</h2><p>Track your presence across all subjects.</p></div>
+        <div class="attendance-grid">
+          <div class="glass-card attendance-summary">
+            <h3 class="card-title">Summary</h3>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="donut-bg"/><circle cx="60" cy="60" r="50" class="donut-fill" id="donut-circle" stroke-dasharray="251.2" stroke-dashoffset="37.68"/></svg>
+              <div class="donut-label"><span class="donut-pct" id="donut-pct">85%</span><span>Present</span></div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="dot accent"></span>Present<strong>85%</strong></div>
+              <div class="legend-item"><span class="dot red"></span>Absent<strong>15%</strong></div>
+            </div>
+          </div>
+          <div class="glass-card"><h3 class="card-title">Subject-wise Attendance</h3><div class="subject-list" id="subject-attendance"></div></div>
+        </div>
+        <div class="glass-card full-width" style="margin-top:10px"><h3 class="card-title">Monthly Calendar</h3><div class="attendance-calendar" id="attendance-calendar"></div></div>
+      </div>
+
+      <!-- TODOS -->
+      <div id="view-todos" class="view">
+        <div class="view-hero"><h2>My <em>Tasks</em></h2><p>Stay organized and on top of your deadlines.</p></div>
+        <div class="glass-card"><div id="todo-container">Loading...</div></div>
+      </div>
+
+      <!-- GRADES -->
+      <div class="view" id="view-grades">
+        <div class="view-hero"><h2>Grades</h2><p>Your academic performance overview.</p></div>
+        <div class="glass-card">
+          <div class="grades-header"><h3 class="card-title">Semester Report Card</h3><span class="gpa-badge">GPA: <strong>3.7</strong></span></div>
+          <div class="grades-table-wrap"><table class="grades-table"><thead><tr><th>Subject</th><th>Assignment</th><th>Midterm</th><th>Final</th><th>Grade</th><th>Status</th></tr></thead><tbody id="grades-tbody"></tbody></table></div>
+        </div>
+        <div class="grades-chart-row"><div class="glass-card" style="margin-top:10px"><h3 class="card-title">Performance Trend</h3><div class="bar-chart" id="perf-chart"></div></div></div>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div class="view" id="view-schedule">
+        <div class="view-hero"><h2>Schedule</h2><p>Your weekly timetable at a glance.</p></div>
+        <div class="glass-card"><div class="schedule-days" id="schedule-days"></div><div class="schedule-grid" id="schedule-grid"></div></div>
+      </div>
+
+      <!-- CLASS LIST -->
+      <div class="view" id="view-classlist">
+        <div class="view-hero"><h2>Class List</h2><p>Manage your students and attendance.</p></div>
+        <div class="glass-card">
+          <div class="table-toolbar">
+            <input type="search" class="search-input" id="student-search" placeholder="Search student..."/>
+            <select class="filter-select" id="class-filter"><option value="">All Classes</option></select>
+          </div>
+          <div class="students-table-wrap"><table class="grades-table"><thead><tr><th>#</th><th>Student</th><th>Class</th><th>Attendance</th><th>Grade</th><th>Status</th></tr></thead><tbody id="students-tbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- GRADE INPUT -->
+      <div class="view" id="view-gradeinput">
+        <div class="view-hero"><h2>Grade Input</h2><p>Enter and manage student grades.</p></div>
+        <div class="glass-card">
+          <h3 class="card-title">Submit Grades</h3>
+          <form id="grade-submit-form" class="grade-form" novalidate>
+            <div class="grade-form-row">
+              <div class="field"><label>Student</label><div class="input-wrap"><select id="grade-student"><option value="">Select student</option></select></div></div>
+              <div class="field"><label>Subject</label><div class="input-wrap"><select id="grade-subject"></select></div></div>
+            </div>
+            <div class="grade-form-row three">
+              <div class="field"><label>Assignment</label><div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-assign"/></div></div>
+              <div class="field"><label>Midterm</label><div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-mid"/></div></div>
+              <div class="field"><label>Final Exam</label><div class="input-wrap"><input type="number" min="0" max="100" placeholder="0–100" id="g-final"/></div></div>
+            </div>
+            <div class="grade-preview" id="grade-preview" style="display:none">Calculated Grade: <strong id="calc-grade">—</strong></div>
+            <button type="submit" class="btn-primary narrow"><span class="btn-text">Submit Grades</span><div class="spinner hidden"></div></button>
+          </form>
+        </div>
+        <div class="glass-card" style="margin-top:10px"><h3 class="card-title">Recently Submitted</h3><table class="grades-table"><thead><tr><th>Student</th><th>Subject</th><th>Grade</th><th>Date</th></tr></thead><tbody id="recent-grades-tbody"></tbody></table></div>
+      </div>
+
+      <!-- USERS -->
+      <div class="view" id="view-users">
+        <div class="view-hero" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+  <div><h2>User Management</h2><p>Manage all registered users.</p></div>
+  <div style="display:flex;gap:8px">
+    <button onclick="openAddUser()" style="padding:10px 20px;background:var(--navy);color:var(--white);border:none;border-radius:3px;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer">+ Add User</button>
+    <button onclick="openBulkImport()" style="padding:10px 20px;background:var(--off);color:var(--navy);border:1px solid var(--line2);border-radius:3px;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer">⬆ Import CSV</button>
+  </div>
+</div>
+        <div class="glass-card">
+          <div class="table-toolbar">
+            <input type="search" class="search-input" id="user-search" placeholder="Search user..."/>
+            <select class="filter-select" id="role-filter"><option value="">All Roles</option><option>student</option><option>teacher</option><option>admin</option></select>
+          </div>
+          <table class="grades-table"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th></tr></thead><tbody id="users-tbody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="view" id="view-reports">
+        <div class="view-hero"><h2>Reports</h2><p>Institution-wide analytics and insights.</p></div>
+        <div class="stats-grid" id="admin-stats"></div>
+        <div class="overview-grid" style="margin-top:10px">
+          <div class="glass-card"><h3 class="card-title">Department Performance</h3><div class="bar-chart" id="dept-chart"></div></div>
+          <div class="glass-card"><h3 class="card-title">Enrollment Breakdown</h3><div class="pie-chart-wrap" id="enroll-chart"></div></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script>setTimeout(()=>{const i=document.getElementById('authImg');if(i)i.style.transform='scale(1)'},100)</script>
+<script src="script.js"></script>
+
+
+<!-- ADD SINGLE USER MODAL -->
+<div id="addUserModal" style="display:none;position:fixed;inset:0;z-index:3000;background:rgba(10,22,40,.6);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px">
+  <div style="background:var(--white);border-radius:6px;padding:36px;width:100%;max-width:440px;position:relative;border-top:3px solid var(--gold2);box-shadow:0 20px 60px rgba(10,22,40,.3)">
+    <button onclick="closeAddUser()" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;color:var(--faint);font-size:1.2rem">✕</button>
+    <h3 style="font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--navy);margin-bottom:4px">Add New <em style="font-style:italic;font-weight:600;color:var(--gold)">User</em></h3>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:24px">Create a single account instantly.</p>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <label style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Full Name</label>
+        <input id="au-name" type="text" placeholder="Jane Doe" style="padding:11px 14px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.88rem;outline:none"/>
+        <span id="au-name-err" style="font-size:.72rem;color:var(--red);min-height:14px"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <label style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Email Address</label>
+        <input id="au-email" type="email" placeholder="jane@edunexus.edu" style="padding:11px 14px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.88rem;outline:none"/>
+        <span id="au-email-err" style="font-size:.72rem;color:var(--red);min-height:14px"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <label style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Password</label>
+        <input id="au-password" type="password" placeholder="Min. 8 characters" style="padding:11px 14px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.88rem;outline:none"/>
+        <span id="au-pass-err" style="font-size:.72rem;color:var(--red);min-height:14px"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <label style="font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)">Role</label>
+        <select id="au-role" style="padding:11px 14px;border:1px solid var(--line);border-radius:3px;background:var(--off);color:var(--body);font-family:var(--sans);font-size:.88rem;outline:none;cursor:pointer">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div style="background:var(--goldl);border:1px solid rgba(184,136,42,.2);border-radius:3px;padding:10px 14px;font-size:.78rem;color:var(--muted)">
+        💡 Default password will be set as entered above. Share it with the user.
+      </div>
+      <button id="au-submit" onclick="submitAddUser()" style="padding:13px 24px;background:var(--navy);color:var(--white);border:none;border-radius:3px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 14px rgba(10,22,40,.2)">
+        Create Account
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- BULK IMPORT MODAL -->
+<div id="bulkModal" style="display:none;position:fixed;inset:0;z-index:3000;background:rgba(10,22,40,.6);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px">
+  <div style="background:var(--white);border-radius:6px;padding:36px;width:100%;max-width:520px;position:relative;border-top:3px solid var(--gold2);box-shadow:0 20px 60px rgba(10,22,40,.3);max-height:90vh;overflow-y:auto">
+    <button onclick="closeBulkImport()" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;color:var(--faint);font-size:1.2rem">✕</button>
+    <h3 style="font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--navy);margin-bottom:4px">Bulk Import <em style="font-style:italic;font-weight:600;color:var(--gold)">Users</em></h3>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:24px">Upload a CSV to create multiple accounts at once.</p>
+    <div style="background:var(--off);border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:20px">
+      <div style="font-family:var(--mono);font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Required CSV Format</div>
+      <pre style="font-family:var(--mono);font-size:.75rem;color:var(--body);line-height:1.7;overflow-x:auto">full_name,email,role
+Alice Johnson,alice@edunexus.edu,student
+Dr. Ravi Kumar,ravi@edunexus.edu,teacher</pre>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:10px">
+        ✦ Default password for all: <strong style="color:var(--navy);font-family:var(--mono)">Welcome@123</strong><br/>
+        ✦ Existing emails will be skipped automatically
+      </div>
+    </div>
+    <button onclick="downloadSample()" style="margin-bottom:20px;padding:8px 16px;background:none;border:1px solid var(--line2);border-radius:3px;color:var(--muted);font-family:var(--sans);font-size:.75rem;cursor:pointer">⬇ Download Sample CSV</button>
+    <div id="dropzone" onclick="document.getElementById('csvFile').click()" style="border:2px dashed var(--line2);border-radius:4px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:20px">
+      <div style="font-size:2rem;margin-bottom:8px">📄</div>
+      <div style="font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:4px">Click to choose CSV file</div>
+      <div style="font-size:.75rem;color:var(--faint)" id="fileName">No file selected</div>
+    </div>
+    <input type="file" id="csvFile" accept=".csv" style="display:none" onchange="onFileSelect(event)"/>
+    <div id="importResults" style="display:none;margin-bottom:20px"></div>
+    <button id="importBtn" onclick="submitBulkImport()" disabled style="width:100%;padding:13px 24px;background:var(--navy);color:var(--white);border:none;border-radius:3px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 14px rgba(10,22,40,.2);opacity:.5">
+      Import Users
+    </button>
+  </div>
+</div>
 </body>
 </html>
